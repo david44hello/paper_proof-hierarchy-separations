@@ -1,0 +1,69 @@
+\section{Exact Integer Eisenstein Cliffs and the Boolean Lebesgue Barrier}\label{sec:eisenstein}
+
+Classical irrational-slope cutting-plane constructions~\cite{Chv73,CKS90,DT20,FGI+21} show that restricting cut coefficients can dramatically inflate cutting-plane rank, while in fixed dimension~$d$, Bhardwaj and Narayanan~\cite{BN26} recently proved that unrestricted binary split cuts always admit polynomial-length refutations of any bounded rational integer-empty polyhedron (rational polytope; cf.~\cite{CCT87,Dash10}). Conversely, Hirsch and Kojevnikov~\cite{HK06} highlighted that separating binary from unary cutting-plane systems on Boolean CNFs remains elusive. Here we isolate the exact geometric obstruction on $[0, 1]^N$ and construct explicit full-dimensional exact integer-coefficient polytopes in every fixed dimension $d \ge 2$ exhibiting a literal $1$-versus-$2^{\Omega(L_{\mathrm{LP}}/d)}$ binary-versus-bounded-coefficient cliff even against real-semantic $\mathrm{Res}(\mathrm{SoS})$ and $k$-branch $\mathrm{Cross}_k$, paired with tight matching upper and lower bounds (illustrated in Figure~\ref{fig:eisenstein-slabs} and summarized alongside Sections~\ref{sec:geom-alg}--\ref{sec:hall-width} in Table~\ref{tab:proof-map}).
+
+A \emph{real-semantic $\mathrm{Res}(\mathrm{SoS}) / \mathrm{Res}(\mathrm{CP})$ refutation} of a polytope $P \subseteq \R^d$ with max integrality coefficient $M$ is a DAG of disjunctions of arbitrary real predicates ending in $\bot$, charging \emph{zero} for any real-sound deduction $C_1 \land \dots \land C_r \models_{\R^d} C_{\mathrm{new}}$ (subsuming arbitrary-degree $\mathrm{SoS}$ over $\R^d$) and charging $1$ unit for each $M$-bounded integrality step (split axiom, $\mathrm{DIV}\,q$, or split-case elimination with $\|\mathbf{a}\|_\infty \le M$). Similarly, \emph{split-normal $M$-bounded $\mathrm{CG}/\mathrm{SC}/\mathrm{GMI}/\mathrm{MIR}$} restricts every integer split disjunction normal $\mathbf{a} \in \Z^d$ to $\|\mathbf{a}\|_\infty \le M$ while leaving LP Farkas multipliers unrestricted real numbers (for $\mathrm{CG}$, the split normal coincides with the derived cut normal). For any dimension $d \ge 2$ and length $K \ge 1$, put $\alpha := 2^{1/d}$, $\mathbf{v} := (1, \alpha, \dots, \alpha^{d-1})^\top$, odd modulus $Q := 2\lceil \frac{1}{2}(2d)^d K^2 \rceil + 1$, $q_0 := Q$, $q_1 \in \{\lfloor Q\alpha \rfloor, \lfloor Q\alpha \rfloor + 1\}$ even (so $Q - q_1 = 2m_0 + 1$ is odd), $q_r := \lfloor Q \alpha^r \rfloor$ ($2 \le r \le d - 1$), and $\tilde{\mathbf{v}} := \frac{1}{Q}(q_0, \dots, q_{d-1})^\top$. Define the $2d$-facet full-dimensional exact integer-coefficient \emph{Eisenstein polytope}
+\begin{equation}\label{eq:Pint-def}
+  \begin{split}
+    P_{\mathrm{int}}(d, K) \;:=\; \Bigl\{\,\mathbf{x} \in \R^d \;:\;\;
+    &1 \le 2x_1 \le 2K + 1, \\
+    &-1 \le 4Q x_r - 4 q_{r-1} x_1 - 2(Q - q_{r-1}) \le +1 \;\; (\forall\, r = 2, \dots, d)\,\Bigr\},
+  \end{split}
+\end{equation}
+of LP bit-length $L_{\mathrm{LP}} = \Theta(d\log Q) = \Theta(d^2 \log d + d\log K)$.
+
+\begin{theorem}[Boolean Lebesgue barrier and exact integer Eisenstein $1$-vs.-$2^{\Omega(L_{\mathrm{LP}}/d)}$ cliff]\label{thm:eisenstein}
+\leavevmode
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em,itemsep=2pt]
+  \item \emph{Exact Boolean Lebesgue-measure barrier:} For \emph{every} $0$--$1$ polytope $P \subseteq [0, 1]^N$ of affine dimension $d = \dim(\operatorname{aff}(P)) \ge 1$, there exists $j \in [N]$ such that the single unit-coefficient slab $I_j := \{\mathbf{x} \in P : 0 < x_j < 1\}$ satisfies $\mu_d(P \setminus I_j) = 0$. Hence no Lebesgue-measure subadditivity argument can yield a lower bound $> 1$ on any Boolean $0$--$1$ polytope or CNF.
+  \item \emph{Exact integer-coefficient full-dimensional Eisenstein cliff:} For every $d \ge 2$ and $K \ge 1$, $P_{\mathrm{int}}(d, K) \subset (0, 2K + 1)^d$ has positive volume $\mu_d(P_{\mathrm{int}}(d, K)) = K (2Q)^{-(d-1)} > 0$ and $P_{\mathrm{int}}(d, K) \cap \Z^d = \emptyset$, and satisfies:
+  \begin{itemize}[leftmargin=1.5em,itemsep=1pt]
+    \item \emph{$1$-round binary refutation:} Unrestricted binary $\mathrm{CG}, \mathrm{CP}, \mathrm{SC}, \mathrm{GMI}, \mathrm{MIR}, \mathrm{SP}$ all refute $P_{\mathrm{int}}(d, K)$ in literally $1$ round/cut (normal $\mathbf{a}_{\mathrm{bin}} = (-q_1, Q, 0, \dots, 0)^\top$).
+    \item \emph{$M$-bounded real-semantic $\mathrm{Res}(\mathrm{SoS}) / \mathrm{Cross}_k$ lower bound:} For every $1 \le M \le K^{1/(d-1)}$ and $k \ge 1$, every $M$-bounded real-semantic $\mathrm{Res}(\mathrm{SoS})/\mathrm{Res}(\mathrm{CP})/\mathrm{SP}/\mathrm{SC}$ refutation requires $> \frac{K}{2(2dM)^{d-1}}$ integrality steps (and $> \frac{K}{2k(2dM)^{d-1}}$ $k$-branch $\mathrm{Cross}_k$ steps). Whenever $K \ge (2dM)^{2d}$, $L_{\mathrm{LP}} = \Theta(d\log K)$ and this gives a literal $1$-versus-$2^{\Omega(L_{\mathrm{LP}}/d)}$ cliff.
+    \item \emph{Exact tightness and exponential $\mathrm{SP}$-depth vs.\ $\mathrm{SC}$-rank separation:} For every $1 \le M \le K^{1/(d-1)}$, $M$-bounded $\mathrm{SP}$ refutes $P_{\mathrm{int}}(d, K)$ in matching size $O_d(K / M^{d-1})$ and depth $O(d\log d + \log K)$, whereas split-normal $M$-bounded $\mathrm{CG}/\mathrm{SC}/\mathrm{GMI}/\mathrm{MIR}$ requires exact rank $\Theta_d(K / M^{d-1})$ (both matching upper and lower bounds).
+  \end{itemize}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(a) Since $d \ge 1$, pick distinct $\mathbf{p} \neq \mathbf{q} \in P$ differing at coordinate $j \in [N]$. Neither hyperplane $H_0 = \{x_j = 0\}$ nor $H_1 = \{x_j = 1\}$ contains $\operatorname{aff}(P)$, so both intersections $P \cap H_0$ and $P \cap H_1$ have affine dimension $\le d - 1$ and $\mu_d$-measure $0$; since $P \setminus I_j = (P \cap H_0) \cup (P \cap H_1)$, $\mu_d(P \setminus I_j) = 0$.
+
+(b) Setting $t := x_1 - \tfrac{1}{2} \in [0, K]$ and $\delta_r := x_r - (\tfrac{1}{2} + t\tilde{v}_r) \in [-\frac{1}{4Q}, \frac{1}{4Q}]$ ($r \ge 2$) is a unit-determinant shear bijection from $[0, K] \times [-\frac{1}{4Q}, \frac{1}{4Q}]^{d-1}$ onto $P_{\mathrm{int}}(d, K)$, giving $\mu_d = K(2Q)^{-(d-1)} > 0$. At $r = 2$, dividing by~$4$ yields $m_0 + \frac{1}{4} \le Q x_2 - q_1 x_1 \le m_0 + \frac{3}{4}$, which rounds in $1$ binary $\mathrm{CG}/\mathrm{CP}/\mathrm{SC}/\mathrm{SP}$ round to $Q x_2 - q_1 x_1 \ge m_0 + 1$ and $\le m_0$, deriving $0 \ge 1$ (and $P_{\mathrm{int}}(d, K) \cap \Z^d = \emptyset$).
+
+For the lower bound: for any $\mathbf{a} \in [-M, M]^d \setminus \{\mathbf{0}\}$, $X^d - 2$ is irreducible over $\Q$ by Eisenstein's criterion at~$2$, so $\gamma := \mathbf{a}^\top \mathbf{v} = \sum_{j=0}^{d-1} a_{j+1} \alpha^j \in \Z[\alpha] \setminus \{0\}$ has $|N_{\Q(\alpha)/\Q}(\gamma)| \ge 1$. Each conjugate $\gamma^{(s)}$ ($1 \le s \le d - 1$) obeys $|\gamma^{(s)}| \le M\sum_{j=0}^{d-1} 2^{j/d} < 2dM$, forcing $|\mathbf{a}^\top \mathbf{v}| > (2dM)^{-(d-1)}$. Since $M \le K^{1/(d-1)}$ implies $(2dM)^d \le (2d)^d K^2 < Q$, we have $|\mathbf{a}^\top(\tilde{\mathbf{v}} - \mathbf{v})| \le \frac{dM}{Q} < \frac{1}{2(2dM)^{d-1}}$, whence $|\mathbf{a}^\top \tilde{\mathbf{v}}| > \frac{1}{2(2dM)^{d-1}}$. Along the core segment $\mathbf{x}(t) := (\tfrac{1}{2}, \dots, \tfrac{1}{2})^\top + t\tilde{\mathbf{v}} \in P_{\mathrm{int}}(d, K)$ ($t \in [0, K]$), every real-sound deduction satisfies $\operatorname{False}(C_{\mathrm{new}}) \subseteq \bigcup_i \operatorname{False}(C_i)$, while each $M$-bounded integrality step (including $\mathrm{DIV}\,q$ with $q \nmid b$, whose falsified half-open slab $\{b/q \le \mathbf{a}^\top \mathbf{x} < \lceil b/q \rceil\}$ lies inside the open unit slab $\{\lceil b/q \rceil - 1 < \mathbf{a}^\top \mathbf{x} < \lceil b/q \rceil\}$) introduces an open interval of $t$ of length $\le |\mathbf{a}^\top \tilde{\mathbf{v}}|^{-1} < 2(2dM)^{d-1}$ (at most $k$ intervals for $\mathrm{Cross}_k$). Covering $[0, K]$ directly by these open intervals (no measurability needed for arbitrary real predicates) forces $> \frac{K}{2(2dM)^{d-1}}$ integrality steps; for simultaneous split-normal $M$-bounded $\mathrm{SC}/\mathrm{CG}/\mathrm{GMI}/\mathrm{MIR}$, any interior open slab has both endpoints inside the surviving core interval $[a_s, b_s]$ and is restored by taking convex hull, so each round trims at most $2(2dM)^{d-1}$ from each end and requires rank $> \frac{K}{4(2dM)^{d-1}}$.
+
+For the matching upper bounds: if $M \ge 2d$, set $M' := \lfloor M/(2d) \rfloor$; by Dirichlet pigeonhole on the $(M' + 1)^{d-1}$ vectors in $\{0, \dots, M'\}^{d-1}$, two distinct vectors have $\sum_{r=2}^d c_r \tilde{v}_r \bmod 1$ within $(M' + 1)^{-(d-1)}$, so their difference $(a^*_2, \dots, a^*_d) \in [-M', M']^{d-1} \setminus \{\mathbf{0}\}$ with $a^*_1 := \operatorname{round}(-\sum_{r=2}^d a^*_r \tilde{v}_r)$ obeys $|a^*_1| \le 2(d - 1)M' + 1 \le M$ and $0 < |\mathbf{a}^{*\top}\tilde{\mathbf{v}}| \le (4d)^{d-1}/M^{d-1}$ (for $M < 2d$, take $\mathbf{a}^* := \mathbf{e}_1$; negate $\mathbf{a}^*$ if needed so $\mathbf{a}^{*\top}\tilde{\mathbf{v}} > 0$). Across $P_{\mathrm{int}}(d, K)$, $|\sum_{r=2}^d a^*_r \delta_r| \le \frac{(d - 1)M}{4Q} < \frac{1}{4}$, so $\mathbf{a}^{*\top} P_{\mathrm{int}}(d, K)$ contains $L_0 \le \lfloor (4d)^{d-1} K / M^{d-1} \rfloor + 2$ integers $\gamma$. Balanced binary $\mathrm{SP}$ search over the $L_0$ integer slices takes depth $\lceil \log_2(L_0 + 1) \rceil = O(d\log d + \log K)$ and size $O(L_0)$ to isolate slices $\mathbf{a}^{*\top}\mathbf{x} = \gamma$. Setting
+\[
+  t_\gamma \;:=\; \frac{\gamma - \frac{1}{2}\sum_{r=1}^d a^*_r}{\mathbf{a}^{*\top}\tilde{\mathbf{v}}},
+  \qquad
+  \epsilon_t \;:=\; \frac{(d - 1)M}{4Q\,\mathbf{a}^{*\top}\tilde{\mathbf{v}}} \;<\; \frac{dM}{4(2dM)^d}\cdot 2(2dM)^{d-1} \;=\; \frac{1}{4},
+\]
+on each slice $t$ lies in $[t_\gamma - \epsilon_t, t_\gamma + \epsilon_t]$ of width $2\epsilon_t < \frac{1}{2}$, so $\le 2$ coordinate splits on $x_1$ and $1$ final split on $x_2$ refute each leaf. For split-normal $M$-bounded $\mathrm{CG}$ rank (where every cut normal satisfies $\|\mathbf{a}\|_\infty \le M$): advancing from $\mathbf{a}^{*\top}\mathbf{x} \ge \gamma$ to $\ge \gamma + 1$ takes at most $4$ rounds: Round~1 (normal $+\mathbf{e}_1$) derives $x_1 \ge z_1 := \lceil t_\gamma + \frac{1}{2} - \epsilon_t \rceil$; if $z_1$ lies in the slice, setting $m_2 := \lfloor \frac{q_1 z_1 + m_0}{Q} \rfloor$, Round~2 (normal $+\mathbf{e}_2$) rounds $Q x_2 \ge q_1 z_1 + m_0 + \frac{1}{4}$ to $x_2 \ge m_2 + 1$; combining with $Q x_2 - q_1 x_1 \le m_0 + \frac{3}{4}$ and $Q(m_2 + 1) \ge q_1 z_1 + m_0 + 1$ yields $q_1 x_1 \ge q_1 z_1 + \frac{1}{4}$, so Round~3 (normal $+\mathbf{e}_1$) derives $x_1 \ge z_1 + 1$ (forcing $t > t_\gamma + \epsilon_t$ since $2\epsilon_t < \frac{1}{2} < 1$); and Round~4 (normal $+\mathbf{a}^*$) derives $\mathbf{a}^{*\top}\mathbf{x} \ge \gamma + 1$, refuting in $\le 4L_0 + 1 = O_d(K / M^{d-1})$ rounds.
+\end{proof}
+
+\input{figures/fig3_eisenstein_slabs}
+
+\begin{table}[htbp]
+\centering
+\caption{Key proof-complexity separations proved in Sections~\ref{sec:geom-alg}--\ref{sec:eisenstein} (all Boolean CNF rows are unconditional; integer linear programming (ILP) rows hold on $P_{\mathrm{int}}(d, K)$).}
+\label{tab:proof-map}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{4.45cm}>{\raggedright\arraybackslash}p{4.05cm}>{\raggedright\arraybackslash}p{4.55cm}>{\raggedright\arraybackslash}p{1.95cm}@{}}
+\toprule
+Systems Compared & Relation & Explicit Witness Formula / Polytope & Reference \\
+\midrule
+$3\text{-}\mathrm{NF}\text{-}\mathrm{Res}(\mathrm{CP}^*)$ vs.\ $\mathrm{Res}$, $\mathrm{PCR}/\F_q\,(q\text{ odd})$, $\mathrm{PCR}/\Q$, $\mathrm{SoS}$ & $>_{\exp}$ (width $3$) & $3$-regular expander $\mathrm{Tseitin}_2(G, b)$ & Thm.~\ref{thm:rescp-tseitin}(a) \\
+\addlinespace[2pt]
+$\mathrm{NS}/\F$, $\mathrm{PCR}/\F$ ($\forall \F$, char $0$ \& $p$) vs.\ $\mathrm{CP}$, $\mathrm{SC}$, $\mathrm{SP}^*$ & $\perp_{\exp}$ ($2^{\Omega(n)}$ $\mathrm{CP}/\mathrm{SC}$; $2^{\Omega(\sqrt{n})}$ $\mathrm{SP}^*$) & $\mathrm{Flow}_0(G, s)\circ\mathrm{IND}_m$ vs.\ $G\text{-}\mathrm{FPHP}^{n+1}_n$ & Thm.~\ref{thm:flow-lifting}(b,c) \\
+\addlinespace[2pt]
+$\mathrm{CP}^*$, $\mathrm{NS}/\F$, $\mathrm{PCR}/\F$, $\mathrm{SoS}$ vs.\ $w\text{-}\mathrm{Res}(\mathrm{lin}_{\F})$ & $O(n)$ size vs.\ $\Omega(\min(\operatorname{char}(\F){-}1,\,$ $\sqrt{n}))$ width & $H\text{-}\mathrm{WPHP}^{2n}_n{\circ}G_{10}$ ($\mathrm{CP}^*$); $\mathrm{Flow}_0{\circ}\mathrm{MAJ}_3$ (alg.) & Thm.~\ref{thm:hall-width}(b) \\
+\addlinespace[2pt]
+$(4p+5)\text{-}\mathrm{Res}(\mathrm{lin}_{\F_p})$ vs.\ $w\text{-}\mathrm{Res}(\mathrm{lin}_{\F_q})$, $w\text{-}\mathrm{Res}(\mathrm{lin}_{\R})$ & $O_p(n)$ size vs.\ $\Omega(\min(q{-}1,\sqrt{n}))$ width & $\mathrm{Tseitin}_p^{\mathrm{bool}}(\vec{G}, s)\circ G^{(p)}$ ($q \neq p$) & Thm.~\ref{thm:hall-width}(b) \\
+\addlinespace[2pt]
+Binary $\mathrm{CG}/\mathrm{CP}/\mathrm{SC}/\mathrm{SP}$ vs.\ $M$-bdd $\mathrm{Res}(\mathrm{SoS})/\mathrm{Cross}_k$ & $1$ vs.\ $2^{\Omega(L_{\mathrm{LP}}/d)}$ (ILP) & Full-dim.\ integer $P_{\mathrm{int}}(d, K)$ ($\forall d \ge 2$) & Thm.~\ref{thm:eisenstein}(b) \\
+\addlinespace[2pt]
+$M$-bdd $\mathrm{SP}$ depth vs.\ split-normal $\mathrm{CG}/\mathrm{SC}$ rank & $O(\log K)$ vs.\ $\Theta_d(K/M^{d-1})$ & Full-dim.\ integer $P_{\mathrm{int}}(d, K)$ & Thm.~\ref{thm:eisenstein}(b) \\
+\bottomrule
+\end{tabular}
+\end{table}

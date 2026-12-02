@@ -1,0 +1,329 @@
+\section{Discussion}\label{sec:exp-discussion}
+
+Across Sections~\ref{sec:geom-alg}--\ref{sec:exp-hsos-space}, we have established sharp separations and lower bounds spanning geometric cutting-plane and branch-and-cut proof systems, algebraic refutation systems, real and modular linear-equation resolution, all-modulus Hermitian Sum-of-Squares, and unbounded-weight proof space. Several concrete questions sit directly at the boundary of these results.
+
+First, Theorem~\ref{thm:eisenstein}(b) establishes a $1$-versus-$2^{\Omega(L_{\mathrm{LP}}/d)}$ binary-versus-$M$-bounded cliff on full-dimensional integer $P_{\mathrm{int}}(d, K)$, while Theorems~\ref{thm:eisenstein}(a) and~\ref{thm:bisub-fib-bin}(c) isolate both the Boolean Lebesgue-measure obstruction and the binary-fiber barrier on $[0, 1]^N$; separating binary $\mathrm{SP}/\mathrm{CP}$ from unary $\mathrm{SP}^*/\mathrm{CP}^*$ on polynomial-size Boolean CNFs remains a compelling open problem (cf.~\cite{HK06}). Second, Theorem~\ref{thm:sx25-sx26}(a) shows that improving the $2^{\Omega(D^{2/3}/(w(\log D)^{2/3}))}$ tree-like lower bound of Theorem~\ref{thm:treelike-real}(a) on any Boolean gadget via Hall-expanded hyperplane avoidance is strictly equivalent to improving Sauermann and Xu~\cite{SX25} on $f_{\mathrm{ess}}(n)$, whereas Theorem~\ref{thm:sx25-sx26}(b) already achieves exact linear $\Omega(D/r)$ DAG width under variable-nondegeneracy; bridging this gap for unrestricted DAG-like semantic $w\text{-}\mathrm{Res}(\mathrm{lin}_{\R})$ and proving superpolynomial DAG-size lower bounds for unbounded-width $\mathrm{Res}(\mathrm{lin}_{\Q})$ on Boolean CNFs remain natural frontiers. Finally, Theorem~\ref{thm:unbounded-space}(c) handles arbitrary-degree, arbitrary-weight sparse PTFs via monomial-factoring Lindsey partitions, while proving analogous space--download trade-offs for \emph{dense} unbounded-weight degree-$d \ge 2$ PTFs remains open.
+
+\section*{Acknowledgments}
+This work was done overwhelmingly by AI models, steered by the author in a continuous critical dialogue, variously with Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author takes full responsibility for the paper.
+
+{\small
+\begin{thebibliography}{99}
+\setlength{\itemsep}{2pt}
+
+\bibitem{Goel2026P4bFocused}
+D.~Goel,
+\emph{Proof-Hierarchy Separations, Width Lifting, and Integer Coefficient Cliffs},
+preprint, December 2026, \url{https://doi.org/10.5281/zenodo.24738489}
+
+\bibitem{AR01}
+M.~Alekhnovich and A.~A.~Razborov,
+\emph{Lower bounds for polynomial calculus: non-binomial case},
+Proc.\ 42nd IEEE Symp.\ Found.\ Comput.\ Sci.\ (FOCS 2001), pp.~190--199;
+full version in \emph{Proc.\ Steklov Inst.\ Math.} \textbf{242} (2003), 18--35.
+
+\bibitem{AD08}
+A.~Atserias and V.~Dalmau,
+\emph{A combinatorial characterization of resolution width},
+\emph{J.\ Comput.\ Syst.\ Sci.} \textbf{74}(3) (2008), 323--334.
+
+\bibitem{BFIKPPR18}
+P.~Beame, N.~Fleming, R.~Impagliazzo, A.~Kolokolova, D.~Pankratov, T.~Pitassi, and R.~Robere,
+\emph{Stabbing planes},
+Proc.\ 9th Innov.\ Theor.\ Comput.\ Sci.\ (ITCS 2018), LIPIcs \textbf{94}, pp.~10:1--10:20.
+
+\bibitem{BenOr83}
+M.~Ben-Or,
+\emph{Lower bounds for algebraic computation trees},
+Proc.\ 15th ACM Symp.\ Theory Comput.\ (STOC 1983), pp.~80--86.
+
+\bibitem{BN26}
+A.~Bhardwaj and V.~Narayanan,
+\emph{Split cuts in fixed integer dimensions},
+preprint, arXiv:2611.02169, November 2026.
+
+\bibitem{Bou87}
+A.~Bouchet,
+\emph{Greedy algorithms and symmetric matroids},
+\emph{Math.\ Program.} \textbf{38} (1987), 147--159.
+
+\bibitem{BC95}
+A.~Bouchet and W.~H.~Cunningham,
+\emph{Delta-matroids, jump systems, and bisubmodular polyhedra},
+\emph{SIAM J.\ Discrete Math.} \textbf{8}(1) (1995), 17--32.
+
+\bibitem{BHR08}
+B.~Bre\v{s}ar, M.~A.~Henning, and D.~F.~Rall,
+\emph{Rainbow domination in graphs},
+\emph{Taiwanese J.\ Math.} \textbf{12}(1) (2008), 213--225.
+
+\bibitem{BGIP01}
+S.~Buss, D.~Grigoriev, R.~Impagliazzo, and T.~Pitassi,
+\emph{Linear gaps between degrees for the polynomial calculus modulo distinct primes},
+\emph{J.\ Comput.\ Syst.\ Sci.} \textbf{62}(2) (2001), 267--289.
+
+\bibitem{BI25}
+F.~Byramji and R.~Impagliazzo,
+\emph{Lower bounds for bit pigeonhole principles in bounded-depth resolution over parities},
+preprint, arXiv:2511.20023, November 2025.
+
+\bibitem{CRVW02}
+M.~Capalbo, O.~Reingold, S.~Vadhan, and A.~Wigderson,
+\emph{Randomness conductors and constant-degree lossless expanders},
+Proc.\ 34th ACM Symp.\ Theory Comput.\ (STOC 2002), pp.~659--668.
+
+\bibitem{CK88}
+R.~Chandrasekaran and S.~N.~Kabadi,
+\emph{Pseudomatroids},
+\emph{Discrete Math.} \textbf{71}(3) (1988), 205--217.
+
+\bibitem{CHHM16}
+M.~Chellali, T.~W.~Haynes, S.~T.~Hedetniemi, and A.~A.~McRae,
+\emph{Roman $\{2\}$-domination},
+\emph{Discrete Appl.\ Math.} \textbf{204} (2016), 22--28.
+
+\bibitem{CG88}
+B.~Chor and O.~Goldreich,
+\emph{Unbiased bits from sources of weak randomness and probabilistic communication complexity},
+\emph{SIAM J.\ Comput.} \textbf{17}(2) (1988), 230--261.
+
+\bibitem{Chv73}
+V.~Chv\'atal,
+\emph{Edmonds polytopes and a hierarchy of combinatorial problems},
+\emph{Discrete Math.} \textbf{4} (1973), 305--337.
+
+\bibitem{CR79}
+S.~A.~Cook and R.~A.~Reckhow,
+\emph{The relative efficiency of propositional proof systems},
+\emph{J.\ Symbolic Logic} \textbf{44}(1) (1979), 36--50.
+
+\bibitem{CCT87}
+W.~Cook, C.~R.~Coullard, and G.~Tur\'an,
+\emph{On the complexity of cutting-plane proofs},
+\emph{Discrete Appl.\ Math.} \textbf{18}(1) (1987), 25--38.
+
+\bibitem{CKS90}
+W.~Cook, R.~Kannan, and A.~Schrijver,
+\emph{Chv\'atal closures for mixed integer programming problems},
+\emph{Math.\ Program.} \textbf{47} (1990), 155--174.
+
+\bibitem{CL01}
+G.~Cornu\'ejols and Y.~Li,
+\emph{Elementary closures for integer programs},
+\emph{Oper.\ Res.\ Lett.} \textbf{28}(1) (2001), 1--8.
+
+\bibitem{DT20}
+D.~Dadush and S.~Tiwari,
+\emph{On the complexity of branching proofs},
+Proc.\ 35th Comput.\ Complex.\ Conf.\ (CCC 2020), LIPIcs \textbf{169}, pp.~34:1--34:35.
+
+\bibitem{DGGM22}
+S.~Dantchev, N.~Galesi, A.~Ghani, and B.~Martin,
+\emph{Depth lower bounds in stabbing planes for combinatorial principles},
+Proc.\ 39th Int.\ Symp.\ Theor.\ Aspects Comput.\ Sci.\ (STACS 2022), LIPIcs \textbf{219}, pp.~24:1--24:18.
+
+\bibitem{Dash10}
+S.~Dash,
+\emph{On the complexity of cutting-plane proofs using split cuts},
+\emph{Oper.\ Res.\ Lett.} \textbf{38}(2) (2010), 109--114.
+
+\bibitem{dREGR26}
+S.~F.~de Rezende, D.~Engstr\"om, Y.~Ghannane, and K.~Risse,
+\emph{Superpolynomial length lower bounds for tree-like semantic proof systems with bounded line size},
+preprint, arXiv:2604.28172, April 2026.
+
+\bibitem{dRNV16}
+S.~F.~de Rezende, J.~Nordstr\"om, and M.~Vinyals,
+\emph{How limited interaction hinders real communication (and what it means for proof and circuit complexity)},
+Proc.\ 57th IEEE Symp.\ Found.\ Comput.\ Sci.\ (FOCS 2016), pp.~295--304.
+
+\bibitem{DDM23}
+S.~S.~Dey, Y.~Dubey, and M.~Molinaro,
+\emph{Lower bounds on the size of general branch-and-bound trees},
+\emph{Math.\ Program.} \textbf{198}(1) (2023), 539--559.
+
+\bibitem{EGI25}
+K.~Efremenko, M.~Garl\'ik, and D.~Itsykson,
+\emph{Lower bounds for regular resolution over parities},
+\emph{SIAM J.\ Comput.} \textbf{54}(4) (2025), 887--915 (prelim.\ version in STOC 2024, pp.~640--651).
+
+\bibitem{FGI+21}
+N.~Fleming, M.~G\"o\"os, R.~Impagliazzo, T.~Pitassi, R.~Robere, L.-Y.~Tan, and A.~Wigderson,
+\emph{On the power and limitations of branch and cut},
+Proc.\ 36th Comput.\ Complex.\ Conf.\ (CCC 2021), LIPIcs \textbf{200}, pp.~6:1--6:30;
+full version in \emph{Theory of Computing} \textbf{22}(2) (2026), 1--38.
+
+\bibitem{Fuj05}
+S.~Fujishige,
+\emph{Submodular Functions and Optimization},
+2nd ed., Annals of Discrete Mathematics \textbf{58}, Elsevier, Amsterdam, 2005.
+
+\bibitem{GPT15}
+N.~Galesi, P.~Pudl\'ak, and N.~Thapen,
+\emph{The space complexity of cutting planes refutations},
+Proc.\ 30th Comput.\ Complex.\ Conf.\ (CCC 2015), LIPIcs \textbf{33}, pp.~433--447.
+
+\bibitem{GGKS18}
+A.~Garg, M.~G\"o\"os, P.~Kamath, and D.~Sokolov,
+\emph{Monotone circuit lower bounds from resolution},
+Proc.\ 50th ACM Symp.\ Theory Comput.\ (STOC 2018), pp.~902--911;
+full version in \emph{Theory of Computing} \textbf{16}(13) (2020), 1--30.
+
+\bibitem{GK18}
+M.~Garl\'ik and L.~A.~Ko\l{}odziejczyk,
+\emph{Some subsystems of constant-depth Frege with parity},
+\emph{ACM Trans.\ Comput.\ Logic} \textbf{19}(4) (2018), Art.~29, 1--34.
+
+\bibitem{Goel2026P3}
+D.~Goel,
+\emph{Lower Bounds for Algebraic, Space-Bounded, and Semidefinite Proof Systems},
+preprint, November 2026, \url{https://doi.org/10.5281/zenodo.24685419}
+
+\bibitem{Goel2026P4a}
+D.~Goel,
+\emph{Exact Lasserre Barriers and Seven-Hierarchy Separations for Binary Polytopes},
+preprint, December 2026, \url{https://doi.org/10.5281/zenodo.24717371}
+
+\bibitem{Goel2026P4aExpanded}
+D.~Goel,
+\emph{Expanded Version of ``Exact Lasserre Barriers and Seven-Hierarchy Separations for Binary Polytopes''},
+preprint, December 2026, \url{https://doi.org/10.5281/zenodo.24717367}
+
+\bibitem{GKRS19}
+M.~G\"o\"os, P.~Kamath, R.~Robere, and D.~Sokolov,
+\emph{Adventures in monotone complexity and TFNP},
+Proc.\ 10th Innov.\ Theor.\ Comput.\ Sci.\ (ITCS 2019), LIPIcs \textbf{124}, pp.~38:1--38:19.
+
+\bibitem{GooP18}
+M.~G\"o\"os and T.~Pitassi,
+\emph{Communication lower bounds via critical block sensitivity},
+\emph{SIAM J.\ Comput.} \textbf{47}(5) (2018), 1778--1806.
+
+\bibitem{Gri01}
+D.~Grigoriev,
+\emph{Linear lower bound on degrees of Positivstellensatz calculus proofs for the parity},
+\emph{Theoret.\ Comput.\ Sci.} \textbf{259}(1--2) (2001), 613--622.
+
+\bibitem{GHP02}
+D.~Grigoriev, E.~A.~Hirsch, and D.~V.~Pasechnik,
+\emph{Complexity of semialgebraic proofs},
+\emph{Mosc.\ Math.\ J.} \textbf{2}(4) (2002), 647--679.
+
+\bibitem{HK06}
+E.~A.~Hirsch and A.~Kojevnikov,
+\emph{Several notes on the power of Gomory--Chv\'atal cuts},
+\emph{Ann.\ Pure Appl.\ Logic} \textbf{141}(3) (2006), 429--436.
+
+\bibitem{Hoe63}
+W.~Hoeffding,
+\emph{Probability inequalities for sums of bounded random variables},
+\emph{J.\ Amer.\ Statist.\ Assoc.} \textbf{58}(301) (1963), 13--30.
+
+\bibitem{HN12}
+T.~Huynh and J.~Nordstr\"om,
+\emph{On the virtue of succinct proofs: amplifying communication complexity hardness to time--space trade-offs in proof complexity},
+Proc.\ 44th ACM Symp.\ Theory Comput.\ (STOC 2012), pp.~233--248.
+
+\bibitem{IPS99}
+R.~Impagliazzo, P.~Pudl\'ak, and J.~Sgall,
+\emph{Lower bounds for the polynomial calculus and the Gr\"obner basis algorithm},
+\emph{Comput.\ Complex.} \textbf{8}(2) (1999), 127--144.
+
+\bibitem{IS20}
+D.~Itsykson and D.~Sokolov,
+\emph{Resolution over linear equations modulo two},
+\emph{Ann.\ Pure Appl.\ Logic} \textbf{171}(1) (2020), 102722.
+
+\bibitem{Koj07}
+A.~Kojevnikov,
+\emph{Improved lower bounds for tree-like resolution over linear inequalities},
+Proc.\ 10th Int.\ Conf.\ Theory Appl.\ Satisfiability Testing (SAT 2007), LNCS \textbf{4501}, Springer, 2007, pp.~70--79.
+
+\bibitem{Kra98}
+J.~Kraj\'i\v{c}ek,
+\emph{Discretely ordered modules as a first-order extension of the cutting planes proof system},
+\emph{J.\ Symbolic Logic} \textbf{63}(4) (1998), 1582--1596.
+
+\bibitem{Kra19}
+J.~Kraj\'i\v{c}ek,
+\emph{Proof Complexity},
+Encyclopedia of Mathematics and its Applications \textbf{170}, Cambridge University Press, Cambridge, 2019.
+
+\bibitem{LR05}
+N.~Linial and J.~Radhakrishnan,
+\emph{Essential covers of the cube by hyperplanes},
+\emph{J.\ Combin.\ Theory Ser.\ A} \textbf{109}(2) (2005), 331--338.
+
+\bibitem{LS09}
+N.~Linial and A.~Shraibman,
+\emph{Lower bounds in communication complexity based on factorization norms},
+\emph{Random Struct.\ Algorithms} \textbf{34}(3) (2009), 368--394.
+
+\bibitem{MNT20}
+J.~Matou\v{s}ek, A.~Nikolov, and K.~Talwar,
+\emph{Factorization norms and hereditary discrepancy},
+\emph{Int.\ Math.\ Res.\ Not.\ IMRN} \textbf{2020}(3) (2020), 751--780.
+
+\bibitem{McK81}
+B.~D.~McKay,
+\emph{Subgraphs of random graphs with specified degrees},
+\emph{Congr.\ Numer.} \textbf{33} (1981), 213--223.
+
+\bibitem{MN15}
+M.~Mik\v{s}a and J.~Nordstr\"om,
+\emph{A generalized method for proving polynomial calculus degree lower bounds},
+Proc.\ 30th Comput.\ Complex.\ Conf.\ (CCC 2015), LIPIcs \textbf{33}, pp.~467--487;
+full version in \emph{J.\ ACM} \textbf{71}(6) (2024), Article~37.
+
+\bibitem{Part22}
+F.~Part,
+\emph{Lower bounds for Subset Sum in Resolution with modular counting},
+preprint, arXiv:2202.08214, February 2022.
+
+\bibitem{PT21}
+F.~Part and I.~Tzameret,
+\emph{Resolution with counting: DAG-like lower bounds and different moduli},
+\emph{Comput.\ Complex.} \textbf{30}(1) (2021), Article~2.
+
+\bibitem{RC18}
+A.~Rahmouni and M.~Chellali,
+\emph{Independent Roman $\{2\}$-domination in graphs},
+\emph{Discrete Appl.\ Math.} \textbf{236} (2018), 408--414.
+
+\bibitem{RT08}
+R.~Raz and I.~Tzameret,
+\emph{Resolution over linear equations and multilinear proofs},
+\emph{Ann.\ Pure Appl.\ Logic} \textbf{155}(3) (2008), 194--224.
+
+\bibitem{SX25}
+L.~Sauermann and Z.~Xu,
+\emph{Essential covers of the hypercube require many hyperplanes},
+\emph{Combin.\ Probab.\ Comput.} \textbf{34}(3) (2025), 326--337.
+
+\bibitem{SX26}
+L.~Sauermann and Z.~Xu,
+\emph{Nondegenerate hyperplane covers of the hypercube},
+\emph{Electron.\ J.\ Combin.} \textbf{33}(2) (2026), \#P2.6.
+
+\bibitem{Sch08}
+G.~Schoenebeck,
+\emph{Linear level Lasserre lower bounds for certain $k$-CSPs},
+Proc.\ 49th IEEE Symp.\ Found.\ Comput.\ Sci.\ (FOCS 2008), pp.~593--602.
+
+\bibitem{Urq87}
+A.~Urquhart,
+\emph{Hard examples for resolution},
+\emph{J.\ ACM} \textbf{34}(1) (1987), 209--219.
+
+\bibitem{War68}
+H.~E.~Warren,
+\emph{Lower bounds for approximation by nonlinear manifolds},
+\emph{Trans.\ Amer.\ Math.\ Soc.} \textbf{133} (1968), 167--178.
+
+\bibitem{YY24}
+G.~Yehuda and A.~Yehudayoff,
+\emph{A lower bound for essential covers of the cube},
+\emph{Combinatorica} \textbf{44}(4) (2024), 801--815.
+
+\end{thebibliography}
+}

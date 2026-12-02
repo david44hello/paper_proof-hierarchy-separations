@@ -1,0 +1,59 @@
+\begin{figure}[t]
+\centering
+\resizebox{0.92\textwidth}{!}{%
+\begin{tikzpicture}[
+  font=\footnotesize,
+  panel/.style={draw=black!35, rounded corners=5pt, fill=white, inner sep=0pt},
+  hdr/.style={font=\small\bfseries, anchor=west},
+  beforebox/.style={draw=opengrey, fill=opengreyfill, rounded corners=3pt, inner sep=5.5pt, align=left, font=\footnotesize},
+  afterbox/.style={draw=okgreen, fill=okgreenfill, rounded corners=3pt, inner sep=5.5pt, align=left, font=\footnotesize},
+  failpill/.style={draw=failred, fill=failredfill, rounded corners=2.5pt, inner sep=3pt, font=\scriptsize\bfseries, text=failred!85!black},
+  okpill/.style={draw=okgreen, fill=okgreenfill, rounded corners=2.5pt, inner sep=3pt, font=\scriptsize\bfseries, text=okgreen!85!black},
+  arr/.style={-{Stealth[length=2.8mm]}, very thick, accentblue}
+]
+
+\draw[panel] (0.0, 7.3) rectangle (19.6, 14.3);
+\node[hdr] at (0.40, 13.80) {(a) Real Linear Resolution, Disjunctive CP \& Binary Fibers (Section~\ref{sec:exp-proof}: Thms.~\ref{thm:treelike-real}, \ref{thm:sx25-sx26}, \ref{thm:disj-wrescp}, \ref{thm:bisub-fib-bin})};
+
+\node[anchor=west, font=\footnotesize\bfseries, text=black!75] at (0.40, 13.12) {BEFORE (Prior work~\cite{Kra98,HK06,Koj07,PT21,YY24,SX25,dREGR26}):};
+\node[beforebox, text width=8.55cm, anchor=north west] at (0.40, 12.82) {
+  \textbf{Tree-like \& real linear width:} $f_{\mathrm{ess}}(n)$ applied only to wide linear tautologies~\cite{PT21,YY24,SX25}; semantic tree-like bounds capped the total line pool~\cite{dREGR26}; exact gadget equivalence open.\\[4pt]
+  \textbf{Disjunctive cuts \& fibers:} $W_p(c)$ disjunctive $w\text{-}\mathrm{Res}(\mathrm{CP})$ trade-offs, $k$-sparse $\mathrm{Cross}_r$-$\mathrm{SP}$ lower bounds, and binary-fiber barriers unquantified.
+};
+
+\draw[arr] (9.35, 10.65) -- (10.15, 10.65);
+
+\node[anchor=west, font=\footnotesize\bfseries, text=okgreen!80!black] at (10.45, 13.12) {AFTER (Thms.~\ref{thm:treelike-real}, \ref{thm:sx25-sx26}, \ref{thm:disj-wrescp}, \ref{thm:bisub-fib-bin}):};
+\node[afterbox, text width=8.55cm, anchor=north west] at (10.45, 12.82) {
+  \textbf{Zero line-pool cap \& exact equivalence:} $2^{\Omega(D^{2/3}/(w\log^{2/3}D))}$ on $3$-bit CNF $F\circ\mathrm{MAJ}_3$ \& $2^{\Omega(D/w)}$ on $F\circ G_A^{\mathrm{bal}}$ ($\forall |\F|>D-3w_0$); universal $w\cdot s_G(w)\ge n$ \& linear $\Omega(D/r)$ nondegenerate real DAG width via~\cite{SX26}.\\[4pt]
+  \textbf{Disjunctive trade-offs \& fibers:} $S\cdot w^t \ge \exp(2\min(p,1-p)^2c^2/n)$, $(n+1)$-leaf sharpness, $2^{\lfloor(N-1)/(2rk)\rfloor+1}$ $k$-sparse $\mathrm{Cross}_r$-$\mathrm{SP}$, bisubmodular TDI dual, $P_{\mathrm{Fib}}(k)$, \& $P_{\mathrm{bin}}(d,L)$ barrier.
+};
+
+\node[failpill] at (5.15, 8.02) {Tree-like $w\text{-}\mathrm{Res}(\mathrm{lin}_{\R})$: $2^{\Omega(D^{2/3}/(w\log^{2/3}D))}$ (no line-pool cap)};
+\node[okpill] at (14.70, 8.02) {Exact $w\cdot s_G(w)\ge n$ equivalence + bisubmodular TDI dual};
+
+\draw[panel] (0.0, 0.0) rectangle (19.6, 6.8);
+\node[hdr] at (0.40, 6.30) {(b) All-Modulus HSOS, Domination \& Unbounded-Weight Space (Section~\ref{sec:exp-hsos-space}: Thms.~\ref{thm:allp-hsos}--\ref{thm:unbounded-space})};
+
+\node[anchor=west, font=\footnotesize\bfseries, text=black!75] at (0.40, 5.62) {BEFORE (Prior work~\cite{Gri01,Sch08,GPT15,dRNV16,MNT20,Goel2026P3}):};
+\node[beforebox, text width=8.55cm, anchor=north west] at (0.40, 5.32) {
+  \textbf{HSOS \& domination:} SoS Tseitin lower bounds focused on mod-$2$~\cite{Gri01,Sch08}; bounded-degree Putinar \& Full Schm\"udgen $\mathrm{HSOS}/\mathrm{SoS}$ domination barriers open.\\[4pt]
+  \textbf{Unbounded-weight space:} Unbounded-weight $\mathrm{CP}$ has space~$5$~\cite{GPT15}; prior hybrid space--download bound~\cite{Goel2026P3} capped $q \le Q$ with $(\log K)^2$ loss.
+};
+
+\draw[arr] (9.35, 3.20) -- (10.15, 3.20);
+
+\node[anchor=west, font=\footnotesize\bfseries, text=okgreen!80!black] at (10.45, 5.62) {AFTER (Thms.~\ref{thm:allp-hsos}--\ref{thm:unbounded-space}):};
+\node[afterbox, text width=8.55cm, anchor=north west] at (10.45, 5.32) {
+  \textbf{All-modulus HSOS \& domination:} Linear $\frac{\eta}{9}m$ Complex $\mathrm{HSOS}$/real $\mathrm{SoS}$ on $\mathrm{Tseitin}_p$ ($\forall p\ge 2$, prime \& composite) vs.\ deg-$1$ $\mathrm{PC}/\F_q$; linear Putinar/Schm\"udgen bounds on $\mathrm{Min}\text{-}r\mathrm{RainDS}$ \& $\mathrm{Min}\text{-}\mathrm{IndItDS}$.\\[4pt]
+  \textbf{Unbounded-weight space ($W=\infty$):} Deterministic $\gamma_2^{\C}$ staircase space--download ($\forall q_v\ge 2$), $T{=}\infty$ mixed-char.\ DAG-$\mathrm{SP}$ depth, Warren--Ben-Or $\mathrm{Poly}\text{-}\mathrm{SP}_s$ routing, \& sparse-PTF Lindsey space.
+};
+
+\node[failpill] at (5.05, 0.72) {All-modulus $p\ge 2$ HSOS/SoS: linear $\frac{\eta}{9}m$ degree};
+\node[failpill] at (14.40, 0.72) {$W=\infty$ full-erasure space--download \& DAG-$\mathrm{SP}$ depth};
+
+\end{tikzpicture}%
+}
+\caption{Before-and-after overview of the two self-contained extension clusters unique to this expanded edition (Sections~\ref{sec:exp-proof} and~\ref{sec:exp-hsos-space}), using the same horizontal Before$\to$After layout convention as Figure~\ref{fig:before-after} (reproduced from~\cite{Goel2026P4bFocused}).}
+\label{fig:exp-extensions}
+\end{figure}

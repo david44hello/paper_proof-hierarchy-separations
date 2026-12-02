@@ -1,0 +1,43 @@
+\section{Introduction}\label{sec:exp-intro}
+
+This expanded edition builds directly on the companion focused article~\cite{Goel2026P4bFocused}, reproducing Sections~\ref{sec:geom-alg}--\ref{sec:eisenstein} verbatim (with Figures~\ref{fig:before-after}--\ref{fig:eisenstein-slabs} and Table~\ref{tab:proof-map}) and adding two self-contained technical sections (Sections~\ref{sec:exp-proof}--\ref{sec:exp-hsos-space}, overviewed in Figure~\ref{fig:exp-extensions}) that extend our geometric, algebraic, and space-bounded proof-complexity barriers across seven further theorems.
+
+As motivated in~\cite{Goel2026P4bFocused}, comparing geometric proof systems---Chv\'atal--Gomory ($\mathrm{CG}$) Cutting Planes ($\mathrm{CP}$), Split Cuts ($\mathrm{SC}$), Gomory Mixed-Integer ($\mathrm{GMI}$) cuts, Mixed-Integer Rounding ($\mathrm{MIR}$) cuts, and branch-and-cut / Stabbing Planes ($\mathrm{SP}$)---against algebraic and linear-equation proof systems is a cornerstone of propositional proof complexity~\cite{CR79,Kra19} and integer programming~\cite{Chv73,CKS90,FGI+21}. Alongside the four core theorems reproduced in Sections~\ref{sec:geom-alg}--\ref{sec:eisenstein} (summarized in Table~\ref{tab:before-after-exp}), this expanded edition resolves two broad families of complementary questions:
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+  \item \emph{Tree-like real linear resolution, hyperplane covers, disjunctive cutting planes, and binary fibers (Section~\ref{sec:exp-proof}):}
+  \begin{itemize}[leftmargin=1.5em,itemsep=1pt]
+    \item Combining Sauermann and Xu's essential hyperplane-cover bound~\cite{SX25} with active-pair restrictions and a submodular equation-capture adversary, Theorem~\ref{thm:treelike-real} proves unconditional sub-exponential tree-like size bounds on constant-width $3$-bit Boolean CNFs ($F \circ \mathrm{MAJ}_3$) and exponential bounds on $\operatorname{poly}(N)$-size formulas ($F \circ G_A^{\mathrm{bal}}$) for arbitrary-real binary semantic $w\text{-}\mathrm{Res}(\mathrm{lin}_{\R})$ with \emph{zero} coefficient or line-pool cap (complementing~\cite{IS20,PT21,YY24,dREGR26}).
+    \item Theorem~\ref{thm:sx25-sx26} establishes a universal reverse reduction $w\cdot s_G(w) \ge n$ showing that improving Hall-expanded hyperplane avoidance on \emph{any} Boolean gadget of any arity $\ell \ge 1$ is strictly equivalent to improving~\cite{SX25} on $f_{\mathrm{ess}}(n)$, and applies Sauermann--Xu's nondegenerate cover bound~\cite{SX26} to prove exact linear width $\Omega(D/r)$ for arbitrary-size DAG-like variable-nondegenerate semantic $w\text{-}\mathrm{Res}(\mathrm{lin}_{\R})$.
+    \item Theorem~\ref{thm:disj-wrescp} proves an unbounded-coefficient size--width--$\mathrm{TRUE}$-depth trade-off for disjunctive tree-like $w\text{-}\mathrm{Res}(\mathrm{CP})$ on $W_p(c)$-protected polytopes (via a self-contained clipped Hahn--Banach--Hoeffding lemma, Lemma~\ref{lem:hbh-cover}, cf.~\cite{Goel2026P4aExpanded}), matching $(n+1)$-leaf sharpness at $w=2$, a disjunctive Kraft--Rectangle trade-off on $P_{2,3}(L)$, and an exponential lower bound for unbounded-coefficient $k$-sparse $\mathrm{Cross}_r$-$\mathrm{SP}$ on $P_{\mathrm{odd}}(N)$.
+    \item Theorem~\ref{thm:bisub-fib-bin} presents a self-contained unit-denominator telescoping dual for classical bisubmodular greedy optimality~\cite{Bou87,CK88,BC95,Fuj05} (contrasting with the two-way intersection cliffs of~\cite{Goel2026P4a}), the $2$-variable Fibonacci unary-vs.-binary strip $P_{\mathrm{Fib}}(k)$, and the binary-fiber Boolean-vs.-integral barrier on $P_{\mathrm{bin}}(d, L)$.
+  \end{itemize}
+  \item \emph{All-modulus Hermitian Sum-of-Squares, bounded-degree domination barriers, and unbounded-weight proof space (Section~\ref{sec:exp-hsos-space}):}
+  \begin{itemize}[leftmargin=1.5em,itemsep=1pt]
+    \item Extending mod-$2$ Positivstellensatz/SoS bounds~\cite{Gri01,Sch08} and cross-prime PC gaps~\cite{BGIP01}, Theorem~\ref{thm:allp-hsos} proves a unified linear $\frac{\eta}{9}m$ lower bound in site-weight-$r$ Complex Hermitian Sum-of-Squares ($\mathrm{HSOS}$, subsuming real $\mathrm{SoS}_{2r}$) on expander $\mathrm{Tseitin}_p$ for \emph{every} prime and composite modulus $p \ge 2$, paired with degree-$1$, line-space-$3$ $\mathrm{PC}/\F_q$ upper bounds.
+    \item Theorem~\ref{thm:domination-hsos} constructs deterministic bounded-degree gadgets proving simultaneous linear Putinar and Full Schm\"udgen $\mathrm{HSOS}/\mathrm{SoS}$ lower bounds on zero-auxiliary-variable $0$--$1$ formulations of Minimum $r$-Rainbow Dominating Set ($\forall r \ge 3$) and Minimum Independent Italian Dominating Set.
+    \item Complementing cutting-plane space bounds~\cite{GPT15,dRNV16,HN12,GooP18} and sharpening our companion randomized-communication space--download trade-off~\cite{Goel2026P3}, Theorem~\ref{thm:unbounded-space} removes the modulus cap $q \le Q$ and shaves a logarithmic factor via the dyadic $\gamma_2^{\C}$ staircase bound~\cite{LS09,MNT20}, adds an arbitrary-size ($T = \infty$) unbounded-weight mixed-characteristic DAG-like $\mathrm{SP}$ depth lower bound, extends Warren--Ben-Or connected-component routing~\cite{War68,BenOr83} to unbounded-weight DAG-like $\mathrm{Poly}\text{-}\mathrm{SP}_s$, and proves a deterministic unbounded-degree sparse-PTF space--download trade-off via Lindsey's lemma~\cite{CG88}.
+  \end{itemize}
+\end{enumerate}
+
+\begin{table}[t]
+\centering
+\caption{Summary of all sections in this expanded edition (Sections~\ref{sec:geom-alg}--\ref{sec:eisenstein} reproduced verbatim from~\cite{Goel2026P4bFocused}; Sections~\ref{sec:exp-proof}--\ref{sec:exp-hsos-space} new extensions).}
+\label{tab:before-after-exp}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{1.55cm}>{\raggedright\arraybackslash}p{4.35cm}>{\raggedright\arraybackslash}p{7.10cm}>{\raggedright\arraybackslash}p{1.90cm}@{}}
+\toprule
+Section & Topic & Headline Results & Core Thms. \\
+\midrule
+Sec.~\ref{sec:geom-alg} & Geometric vs.\ algebraic separations (Focused) & Width-$3$/$2$ unary $\mathrm{Res}(\mathrm{CP}^*)$ on directed $\mathrm{Tseitin}_p$ ($\forall p\ge 2$), zero-blowup compilers; $\operatorname{poly}(n)$ all-field $\mathrm{NS}/\F, \mathrm{PCR}/\F \perp_{\exp} \mathrm{CP}, \mathrm{SC}, \mathrm{SP}^*$. & Thms.~\ref{thm:rescp-tseitin}--\ref{thm:flow-lifting} \\
+\addlinespace[2pt]
+Sec.~\ref{sec:hall-width} & Universal Hall-chain width lifting (Focused) & All-characteristic DAG semantic $w\text{-}\mathrm{Res}(\mathrm{lin}_{\F})$ lifting $w > \min(\operatorname{char}(\F)-1, \sqrt{(D-rw_0)/(r+1)})$; CNF separations vs.\ $\mathrm{CP}^*$, $\mathrm{NS}/\mathrm{PCR}/\mathrm{SoS}$, $\F_p$. & Lem.~\ref{lem:hall-chain}, Thm.~\ref{thm:hall-width} \\
+\addlinespace[2pt]
+Sec.~\ref{sec:eisenstein} & Integer Eisenstein cliffs (Focused) & Boolean Lebesgue barrier; full-dim.\ integer $P_{\mathrm{int}}(d,K)$ $1$-vs.-$2^{\Omega(L_{\mathrm{LP}}/d)}$ cliff against $M$-bdd $\mathrm{Res}(\mathrm{SoS})/\mathrm{Cross}_k$; tight $\mathrm{SP}$ depth vs.\ split-normal $\mathrm{CG}/\mathrm{SC}$ rank. & Thm.~\ref{thm:eisenstein} \\
+\addlinespace[2pt]
+Sec.~\ref{sec:exp-proof} & Real tree-like $\mathrm{Res}(\mathrm{lin}_{\R})$, disjunctive $\mathrm{CP}$, \& binary fibers (Expanded) & $2^{\Omega(D^{2/3}/(w\log^{2/3}D))}$ on $F\circ\mathrm{MAJ}_3$; $w\cdot s_G(w)\ge n$ \& linear nondegenerate real width; disjunctive $w\text{-}\mathrm{Res}(\mathrm{CP})$ \& $k$-sparse $\mathrm{Cross}_r$-$\mathrm{SP}$; bisubmodular TDI, $P_{\mathrm{Fib}}(k)$, $P_{\mathrm{bin}}(d,L)$. & Thms.~\ref{thm:treelike-real}--\ref{thm:bisub-fib-bin} \\
+\addlinespace[2pt]
+Sec.~\ref{sec:exp-hsos-space} & All-modulus $\mathrm{HSOS}$, domination, \& proof space (Expanded) & All-modulus $p\ge 2$ linear $\mathrm{HSOS}/\mathrm{SoS}$ on $\mathrm{Tseitin}_p$; linear Putinar \& Schm\"udgen domination barriers; unbounded-weight $\gamma_2^{\C}$, Warren $\mathrm{Poly}\text{-}\mathrm{SP}_s$, \& sparse-PTF space--download bounds. & Thms.~\ref{thm:allp-hsos}--\ref{thm:unbounded-space} \\
+\bottomrule
+\end{tabular}
+\end{table}

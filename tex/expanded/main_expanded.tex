@@ -1,0 +1,105 @@
+\documentclass[11pt,letterpaper]{article}
+
+\usepackage[margin=1in]{geometry}
+\setlength{\emergencystretch}{1.5em}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{needspace}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,fit,calc,patterns,backgrounds}
+\usepackage{hyperref}
+
+\definecolor{linkblue}{RGB}{0,70,170}
+\definecolor{okgreen}{RGB}{27,120,55}
+\definecolor{okgreenfill}{RGB}{217,240,211}
+\definecolor{failred}{RGB}{190,30,45}
+\definecolor{failredfill}{RGB}{252,216,216}
+\definecolor{opengrey}{RGB}{120,120,125}
+\definecolor{opengreyfill}{RGB}{232,232,235}
+\definecolor{accentblue}{RGB}{30,90,160}
+\definecolor{accentbluefill}{RGB}{220,235,250}
+\definecolor{accentamber}{RGB}{180,105,15}
+\definecolor{accentamberfill}{RGB}{254,240,210}
+\definecolor{accentpurple}{RGB}{110,55,155}
+\definecolor{accentpurplefill}{RGB}{236,225,250}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=black,
+  citecolor=black,
+  urlcolor=linkblue,
+  pdftitle={Expanded Version of "Proof-Hierarchy Separations, Width Lifting, and Integer Coefficient Cliffs"},
+  pdfauthor={Dave Goel}
+}
+
+\numberwithin{equation}{section}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\figonecaption}{\textbf{Before-and-after overview of the three core result clusters} (Sections~\ref{sec:geom-alg}--\ref{sec:eisenstein}, reproduced from~\cite{Goel2026P4bFocused}; Sections~\ref{sec:exp-proof}--\ref{sec:exp-hsos-space} develop two further extension clusters summarized in Figure~\ref{fig:exp-extensions}).}
+
+\title{\Large\bfseries Expanded Version of ``Proof-Hierarchy Separations, Width Lifting, and Integer Coefficient Cliffs''}
+\author{Dave Goel}
+\date{\small First version: December 2, 2026. This version (1.03): December 2, 2026.}
+
+\begin{document}
+\maketitle
+
+\begin{center}
+\textbf{NOTE:} This is an expanded version of the more focused article~\cite{Goel2026P4bFocused}: \url{https://doi.org/10.5281/zenodo.24738489}
+\end{center}
+\medskip
+
+\begin{abstract}
+This expanded edition reproduces verbatim all four core theorems of the companion focused article~\cite{Goel2026P4bFocused} (Sections~\ref{sec:geom-alg}--\ref{sec:eisenstein}) and develops two additional self-contained sections of proof-complexity barriers spanning tree-like real linear resolution, disjunctive cutting planes, binary-fiber strips, all-modulus Hermitian Sum-of-Squares ($\mathrm{HSOS}$), bounded-degree domination barriers, and unbounded-weight proof space--download trade-offs (Sections~\ref{sec:exp-proof}--\ref{sec:exp-hsos-space}).
+
+Sections~\ref{sec:geom-alg}--\ref{sec:eisenstein} establish width-$3$ (and width-$2$ with split-case elimination) unary Resolution over Cutting Planes refutations of directed mod-$p$ Tseitin formulas ($\forall p \ge 2$) alongside zero-blowup compilers from integer linear-equation and cut systems; explicit polynomial monomial-size all-field Nullstellensatz and Polynomial Calculus flow refutations establishing bidirectional exponential incomparability with semantic Cutting Planes, Split Cuts, and unary Stabbing Planes; universal all-characteristic DAG semantic width lifting for Resolution over linear equations; and full-dimensional integer Eisenstein cliffs paired with the exact Boolean Lebesgue-measure barrier.
+
+Section~\ref{sec:exp-proof} proves unconditional sub-exponential tree-like size lower bounds on constant-width Boolean CNFs ($F \circ \mathrm{MAJ}_3$) and exponential bounds on $F \circ G_A^{\mathrm{bal}}$ for arbitrary-real semantic $w\text{-}\mathrm{Res}(\mathrm{lin}_{\R})$ with zero line-pool cap; establishes an exact universal equivalence between Boolean-gadget hyperplane avoidance and essential hyperplane covers $f_{\mathrm{ess}}(n)$ across all arities alongside linear $\Omega(D/r)$ width for variable-nondegenerate real semantic $w\text{-}\mathrm{Res}(\mathrm{lin}_{\R})$; proves disjunctive tree-like $w\text{-}\mathrm{Res}(\mathrm{CP})$ trade-offs, exact $(n+1)$-leaf sharpness, Kraft--Rectangle bounds, and $k$-sparse $\mathrm{Cross}_r$-$\mathrm{SP}$ lower bounds; and presents a self-contained unit-denominator telescoping dual for classical bisubmodular greedy optimality together with Fibonacci strip and binary-fiber barriers.
+
+Section~\ref{sec:exp-hsos-space} proves an all-modulus $p \ge 2$ (prime and composite) linear-degree Complex $\mathrm{HSOS}$ and real $\mathrm{SoS}$ lower bound on expander $\mathrm{Tseitin}_p$, linear Putinar and Full Schm\"udgen $\mathrm{HSOS}/\mathrm{SoS}$ lower bounds on explicit bounded-degree instances of Minimum $r$-Rainbow and Independent Italian Dominating Set, and unbounded-weight ($W = \infty$) full-erasure proof space--download and arbitrary-size DAG depth trade-offs via dyadic $\gamma_2^{\C}$ staircase factorizations, Warren--Ben-Or connected-component routing for $\mathrm{Poly}\text{-}\mathrm{SP}_s$, and sparse-PTF Lindsey partitions.
+\end{abstract}
+
+\input{figures/fig1_before_after_summary}
+
+\input{sections/sec1_exp_intro}
+\input{sections/sec2_geom_alg}
+\input{figures/fig2_separation_map}
+\input{sections/sec3_hall_width}
+\input{sections/sec4_eisenstein}
+\input{figures/fig4_exp_extensions_summary}
+\input{sections/sec5_exp_proof_extensions}
+\input{sections/sec6_exp_hsos_space}
+\input{sections/sec7_exp_discussion_refs}
+
+\end{document}

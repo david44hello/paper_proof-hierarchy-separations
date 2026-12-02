@@ -1,0 +1,461 @@
+{
+  "library": "ProofHierarchies",
+  "namespace": "ProofHierarchies.Paper",
+  "counts": {
+    "PROVED": 30
+  },
+  "claims": [
+    {
+      "name": "thm_2_1a_directed_rescp3",
+      "doc": "Theorem 2.1(a), directed `3-NF-Res(CP*)`: For every `p ≥ 2`, every finite loopless directed graph `G = (V, A)` with `d^+(v) + d^-(v) = max(3, p)` at every vertex and `∑_v b_v ≠ 0 (mod p)`, `Tseitin_p(G, b)` admits an explicit two-stage `3-NF-Res(CP*)` refutation `π.lines = dpLines ++ localLines` of `O(p n^2 + p 2^p n)` lines where: - `localLines` is a self-contained prefix derivation whose every line is `G.IsLocalClause`, - EVERY DP-stage line in `dpLines` has `isDiv = false` and max variable coefficient `≤ 1` (regardless of variable support), - total max variable coefficient is `≤ max(2, p - 1)`, max absolute RHS is `O(p n)` (full unary), - and `divCount = 0` across the entire refutation when `p ∈ {2, 3}`.",
+      "line": 69,
+      "direct_cited_input": null,
+      "qualified_name": "ProofHierarchies.Paper.thm_2_1a_directed_rescp3",
+      "file": "ProofHierarchies/Paper/Statements.lean",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "checks": [],
+      "status": "PROVED"
+    },
+    {
+      "name": "thm_2_1a_directed_rescp2_sc",
+      "doc": "Theorem 2.1(a), directed `2-NF-Res(CP* + SC*)`: Same directed `Tseitin_p(G, b)` two-stage bounds in width `2` with split-case elimination (verified syntactically over every line in the complete audited trace `π.trace = dpTrace ++ localTrace`, including every line in both branch sub-derivations of every split-case step).",
+      "line": 92,
+      "direct_cited_input": null,
+      "qualified_name": "ProofHierarchies.Paper.thm_2_1a_directed_rescp2_sc",
+      "file": "ProofHierarchies/Paper/Statements.lean",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "checks": [],
+      "status": "PROVED"
+    },
+    {
+      "name": "thm_2_1a_digraph_degree_realization",
+      "doc": "Theorem 2.1(a), bipartite expander degree-profile realization: for every `p ≥ 2` and every `max(3, p)`-regular bipartite `α`-edge-expander `H` on `U ⊕ V` (`|U| = |V|`), `H` admits an orientation `G : Digraph (U ⊕ V) H.edgeFinset` preserving every undirected edge of `H` exactly once (hence bipartite and preserving `IsEdgeExpander H α`) with the paper's exact `(d^+, d^-)` degree profiles: `(2,1)/(1,2)` for `p ∈ {2,3}`, `((p+1)/2,(p-1)/2)/((p-1)/2,(p+1)/2)` for odd `p ≥ 3`, and `(p/2, p/2)` for even `p ≥ 4`. (Existence of unbounded families of `d`-regular bipartite expanders is cited in `L05`.)",
+      "line": 120,
+      "direct_cited_input": null,
+      "qualified_name": "ProofHierarchies.Paper.thm_2_1a_digraph_degree_realization",
+      "file": "ProofHierarchies/Paper/Statements.lean",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "checks": [],
+      "status": "PROVED"
+    },
+    {
+      "name": "thm_2_1a_undirected_tseitin2",
+      "doc": "Theorem 2.1(a), undirected `3`-regular `Tseitin_2(G, b)`: on any `n`-vertex `3`-regular simple graph `G` (`m = |E|`, `2m = 3n`) with `∑_v b_v = 1 (mod 2)`, `Tseitin_2(G, b)` admits `O(n^2)`-line unary refutations in both `3-NF-Res(CP*)` and `2-NF-Res(CP* + SC*)` with max variable coefficient `≤ 2`, max absolute RHS `O(n)`, zero `DIV` throughout the main derivation, and at most `2(m + 1)` final-layer `DIV 2` steps (exact divisor `c₀ = 2` certified by `NFResCPDerivDivC`).",
+      "line": 149,
+      "direct_cited_input": null,
+      "qualified_name": "ProofHierarchies.Paper.thm_2_1a_undirected_tseitin2",
+      "file": "ProofHierarchies/Paper/Statements.lean",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "checks": [],
+      "status": "PROVED"
+    },
+    {
+      "name": "thm_2_1a_resolution_gadget",
+      "doc": "Theorem 2.1(a), named `2`-inference width-`2` zero-`DIV` resolution gadget: given the two premises `{Lpos}`, `{Lneg}` together with the split clause `{x_k ≤ 0, x_k ≥ 1}`, TWO explicit `addScale 1 1` inferences (no weakening!) derive the normalized conclusion `({A}).filter (fun L => !L.isSyntacticFalse)` — equal to `{A}` whenever `A` is not syntactically false, and directly to the empty clause `∅` when `A` is a syntactic contradiction `0 ≥ c` (`c > 0`) — in width `≤ 2`, zero `DIV`, and max variable coefficient `≤ max(1, maxCoeff A)`.",
+      "line": 190,
+      "direct_cited_input": null,
+      "qualified_name": "ProofHierarchies.Paper.thm_2_1a_resolution_gadget",
+      "file": "ProofHierarchies/Paper/Statements.lean",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "checks": [],
+      "status": "PROVED"
+    },
+    {
+      "name": "thm_2_1a_exp_separation",
+      "doc": "Theorem 2.1(a), unconditional exponential separation corollary on `3`-regular `α`-expander `Tseitin_2`: combining `thm_2_1a_undirected_tseitin2` with our self-contained Lean proofs of the four lower bounds on actual Lean proof-system types for `3`-regular `α`-expanders `G` with `∑_v b_v = 1 (mod 2)` (`Res` width & size-width tradeoff, `PCR/ℚ` and `PCR/𝔽_q` for odd prime `q` degree & size-degree tradeoff, and `SoS` linear degree) yields BOTH quantitative exponential/linear lower bounds AND strict asymptotic separation against our `O(n^2)` unary `3-NF-Res(CP*)` and `2-NF-Res(CP* + SC*)` refutations with zero external hypotheses.",
+      "line": 222,
+      "direct_cited_input": null,
+      "qualified_name": "ProofHierarchies.Paper.thm_2_1a_exp_separation",
+      "file": "ProofHierarchies/Paper/Statements.lean",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "checks": [],
+      "status": "PROVED"
+    },
+    {
+      "name": "thm_2_1b_reslinZ_compiler",
+      "doc": "Theorem 2.1(b), `w-Res(lin_ℤ)` zero-blowup compiler: every size-`S`, width-`w` `Res(lin_ℤ)` refutation (`w ≥ 1`) compiles into `w-NF-Res(CP)` of size `O(2^w S)` with maximum variable coefficient at most that of the source (preserving unary weights).",
+      "line": 273,
+      "direct_cited_input": null,
+      "qualified_name": "ProofHierarchies.Paper.thm_2_1b_reslinZ_compiler",
+      "file": "ProofHierarchies/Paper/Statements.lean",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "checks": [],
+      "status": "PROVED"
+    },
+    {
+      "name": "thm_2_1b_simpk_compiler",
+      "doc": "Theorem 2.1(b), `Simp_k` (subsuming `SC` at `k = 1`) zero-multiplier-blowup compiler: every size-`S` `Simp_k` refutation compiles into `(k + 1)-NF-Res(CP)` in `O(k S (m + S))` lines and `O(L_bit + log(m + S + k))` bit-length with zero dependence on multiplier magnitudes.",
+      "line": 287,
+      "direct_cited_input": null,
+      "qualified_name": "ProofHierarchies.Paper.thm_2_1b_simpk_compiler",
+      "file": "ProofHierarchies/Paper/Statements.lean",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "checks": [],
+      "status": "PROVED"
+    },
+    {
+      "name": "thm_2_1b_cross_compiler",
+      "doc": "Theorem 2.1(b), `Cross` (`Cross_2`) zero-multiplier-blowup compiler: every size-`S` `Cross` refutation compiles into `3-NF-Res(CP)` in `O(S (m + S))` lines and `O(L_bit + log(m + S))` bit-length.",
+      "line": 302,
+      "direct_cited_input": null,
+      "qualified_name": "ProofHierarchies.Paper.thm_2_1b_cross_compiler",
+      "file": "ProofHierarchies/Paper/Statements.lean",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "checks": [],
+      "status": "PROVED"
+    },
+    {
+      "name": "thm_2_2_flow_unsat",
+      "doc": "Unsatisfiability of `Flow_0(G, s)` on any finite loopless digraph (`∑_v Y_v = 0 ≠ 1`).",
+      "line": 316,
+      "direct_cited_input": null,
+      "qualified_name": "ProofHierarchies.Paper.thm_2_2_flow_unsat",
+      "file": "ProofHierarchies/Paper/Statements.lean",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "checks": [],
+      "status": "PROVED"
+    },
+    {
+      "name": "atserias_dalmau_width",
+      "doc": "Atserias--Dalmau characterization (proved from scratch): any CNF admitting a `D`-extendable family requires Resolution width `≥ D`.",
+      "line": 324,
+      "direct_cited_input": null,
+      "qualified_name": "ProofHierarchies.Paper.atserias_dalmau_width",
+      "file": "ProofHierarchies/Paper/Statements.lean",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "checks": [],
+      "status": "PROVED"
+    },
+    {
+      "name": "thm_2_2a_residual_cut_identity",
+      "doc": "Theorem 2.2(a), exact residual cut identity: whenever `Y_v(x) = 1[v = s] - 1[v = t]`, for every `S ⊆ V`, `|δ^+_{G_x}(S)| = |δ^+_G(S)| - (1[s ∈ S] - 1[t ∈ S]) ≥ |δ^+_G(S)| - 1`, and symmetrically for `δ^-`.",
+      "line": 335,
+      "direct_cited_input": null,
+      "qualified_name": "ProofHierarchies.Paper.thm_2_2a_residual_cut_identity",
+      "file": "ProofHierarchies/Paper/Statements.lean",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "checks": [],
+      "status": "PROVED"
+    },
+    {
+      "name": "thm_2_2a_flow_width",
+      "doc": "Theorem 2.2(a), linear Resolution width at fixed degree `6`: for any `n`-vertex (`n ≥ 4`, `n > 28 / α`) `3`-regular `α`-expander `H`, `Flow_0(symDigraph H, s)` admits an Atserias--Dalmau `D`-extendable family with `D = ⌈α n / 4⌉ - 2`, hence every Resolution refutation has width `≥ ⌈α n / 4⌉ - 2`.",
+      "line": 350,
+      "direct_cited_input": null,
+      "qualified_name": "ProofHierarchies.Paper.thm_2_2a_flow_width",
+      "file": "ProofHierarchies/Paper/Statements.lean",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "checks": [],
+      "status": "PROVED"
+    },
+    {
+      "name": "thm_2_2b_all_field_alg_upper",
+      "doc": "Theorem 2.2(b), universal polynomial monomial-size `PCR/F`, `NSR/F`, `NS/F`, and `SoS` upper bound over EVERY field `F`: for any `3`-regular graph `H` on `n` vertices and `m = 2^d`, `Φ_flow = liftIndCNF (flow0CNF (symDigraph H) s) d` admits explicit refutations in: - `PCR/F` and `NSR/F` of `O(n m^6 log m + n m log n)` monomials and degree `≤ 6d + 6`, - twin-free `NS/F` of `O(n m^12)` monomials and degree `≤ 6d + 6`, - `SoS` over `ℝ` of degree `≤ 6d + 6` and `O(n m^12)` monomials with zero square terms.",
+      "line": 370,
+      "direct_cited_input": null,
+      "qualified_name": "ProofHierarchies.Paper.thm_2_2b_all_field_alg_upper",
+      "file": "ProofHierarchies/Paper/Statements.lean",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "checks": [],
+      "status": "PROVED"
+    },
+    {
+      "name": "thm_2_2c_semantic_cp_subsumption",
+      "doc": "Theorem 2.2(c), semantic `CP` subsumption: every `CP`, `SC`, pure-integer `GMI`/`MIR` (with BOTH explicit 1-step `GMIMIR → SC` embedding and polynomial simulation in semantic `CP`), and `1-NF-Res(CP*)` refutation compiles polynomially into a semantic `CP` (2-premise Triangle-DAG) refutation.",
+      "line": 397,
+      "direct_cited_input": null,
+      "qualified_name": "ProofHierarchies.Paper.thm_2_2c_semantic_cp_subsumption",
+      "file": "ProofHierarchies/Paper/Statements.lean",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "checks": [],
+      "status": "PROVED"
+    },
+    {
+      "name": "thm_2_2c_gfphp_upper",
+      "doc": "Theorem 2.2(c), `O(n)` unary `CP*` and unary `SP*` refutations of constant-degree `G-FPHP^{n+1}_n`: for any bipartite graph `G` on `U` (`|U| = n + 1`), `V` (`|V| = n`) with max hole degree `≤ Δ_V`, `G-FPHP^{n+1}_n` is refuted by unary `CP*` in `O(n Δ_V^2)` lines, max coefficient `≤ max(2, Δ_V)`, and max RHS `O(Δ_V)`, and by unary `SP*` in `O(n 2^{Δ_V})` size, max coefficient `≤ 1`, and max offset `≤ Δ_V + 1`.",
+      "line": 421,
+      "direct_cited_input": null,
+      "qualified_name": "ProofHierarchies.Paper.thm_2_2c_gfphp_upper",
+      "file": "ProofHierarchies/Paper/Statements.lean",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "checks": [],
+      "status": "PROVED"
+    },
+    {
+      "name": "thm_2_2c_bidirectional_incomparability",
+      "doc": "Theorem 2.2(c), all-field bidirectional exponential/superpolynomial incomparability on Boolean CNFs, deduced from `thm_2_2a_flow_width`, `thm_2_2b_all_field_alg_upper`, `thm_2_2c_semantic_cp_subsumption`, `thm_2_2c_gfphp_upper`, and the source published theorems `[GGKS18]` Thm 3.3 (semantic `CP` lifting from Resolution width, with asymptotic threshold `N_ggks`), `[FGI+21]` Thm 1.2 (quasipolynomial simulation of polynomial-weight `SP*` in semantic `CP`, for every fixed polynomial weight degree `k_wt`), and `[MN15]` Thm 4.9 / `[AR01, IPS99]` (uniform exponential `PCR/F` monomial-size and linear `NS/F` degree lower bounds across all bounded-degree left unique-neighbor boundary expanders `G_fphp` with parameters fixed BEFORE choosing `n_p` and `G_fphp`).",
+      "line": 446,
+      "direct_cited_input": null,
+      "qualified_name": "ProofHierarchies.Paper.thm_2_2c_bidirectional_incomparability",
+      "file": "ProofHierarchies/Paper/Statements.lean",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "checks": [],
+      "status": "PROVED"
+    },
+    {
+      "name": "lem_3_1a_sumset_growth",
+      "doc": "Lemma 3.1(a): Field sumset growth. For any field `F` of characteristic `p ∈ {2, 3, 5, ..., +∞}` (`ringChar F = 0` for `∞`), any finite nonempty `A ⊂ F` with `|A| < p` (unrestricted when `char(F) = 0`), and any nonzero `d ∈ Fˣ`, `|A + {0, d}| ≥ |A| + 1`.",
+      "line": 563,
+      "direct_cited_input": null,
+      "qualified_name": "ProofHierarchies.Paper.lem_3_1a_sumset_growth",
+      "file": "ProofHierarchies/Paper/Statements.lean",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "checks": [],
+      "status": "PROVED"
+    },
+    {
+      "name": "lem_3_1b_hall_chain",
+      "doc": "Lemma 3.1(b): Hall-disjoint private-chain anti-concentration. For any field `F`, any `F`-active-pair gadget `G`, `P ⊆ V`, `z̃ : V → Bool`, `y_P` in the fibers of `z̃` on `P`, and `m` affine equations `L_1, ..., L_m` with `1 ≤ m` and `(char(F) = 0 ∨ m < char(F))`: if every nonempty `I ⊆ Fin m` obeys `|(⋃_{i ∈ I} supp^blk(L_i)) \\ P| ≥ m * |I|`, then there exists `y` agreeing with `y_P` on `P` and lying in `G.fiber (z̃ u)` for every `u ∉ P` such that `L_i.eval y ≠ 0` for all `i : Fin m`.",
+      "line": 578,
+      "direct_cited_input": null,
+      "qualified_name": "ProofHierarchies.Paper.lem_3_1b_hall_chain",
+      "file": "ProofHierarchies/Paper/Statements.lean",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "checks": [],
+      "status": "PROVED"
+    },
+    {
+      "name": "thm_3_2_gadgets_active_pair",
+      "doc": "Section 3 gadget active-pair properties: - `MAJ_3` is `F`-active-pair over EVERY field `F`; - `G_{2D₀ + 2}` (including `G₁₀` at `D₀ = 4`) is `F`-active-pair over EVERY field `F`; - `G^(p)` (`p ≥ 2` prime) satisfies `G^(p)(y) = ∑ y_j mod p` on its domain and is `F`-active-pair over every field `F` with `char(F) ≠ p`.",
+      "line": 600,
+      "direct_cited_input": null,
+      "qualified_name": "ProofHierarchies.Paper.thm_3_2_gadgets_active_pair",
+      "file": "ProofHierarchies/Paper/Statements.lean",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "checks": [],
+      "status": "PROVED"
+    },
+    {
+      "name": "thm_3_2a_universal_width_lifting",
+      "doc": "Theorem 3.2(a): Universal DAG semantic width lifting over EVERY field `F`. Let `F_base` be an unsatisfiable `w₀`-CNF admitting an Atserias--Dalmau `D`-extendable family, `F` any field, `G` an `F`-active-pair gadget, and `r ≥ 2` with `D ≥ r * w₀`. Then every `r`-premise sound semantic `w-Res(lin_F)` refutation of `F_base ∘ G` (arbitrary DAG size, arbitrary coefficients in `F`) requires `w > min(char(F) - 1, √((D - r w₀)/(r + 1)))`, i.e., it is impossible to have both `(char(F) = 0 ∨ w < char(F))` and `(r + 1) * w^2 + r * w₀ ≤ D`.",
+      "line": 620,
+      "direct_cited_input": null,
+      "qualified_name": "ProofHierarchies.Paper.thm_3_2a_universal_width_lifting",
+      "file": "ProofHierarchies/Paper/Statements.lean",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "checks": [],
+      "status": "PROVED"
+    },
+    {
+      "name": "thm_3_2b_wphp_separation",
+      "doc": "Theorem 3.2(b), Bullet 1 (`Φ_wphp = H-WPHP^{2n}_n ∘ G_{2D₀+2}`, incl. `G₁₀` at `D₀ = 4`): for any `(D₀, 2D₀)`-regular bipartite `(r₀, 2)`-expander `H` on `2n` pigeons and `n` holes (`D₀ ≥ 4`, `2 D₀ ≤ r₀ / 6`), `H-WPHP` admits an Atserias--Dalmau `D`-extendable family with `D = r₀ / 6`; unary `CP*` refutes `H-WPHP ∘ G_{2D₀+2}` in `O_{D₀}(n)` lines, `O_{D₀}(1)` max variable coefficient, and `O_{D₀}(1)` max RHS; while every binary (`r = 2`) semantic `w-Res(lin_F)` refutation over any field `F` requires `¬ ((char(F) = 0 ∨ w < char(F)) ∧ 3 * w^2 + 2 * D₀ ≤ r₀ / 6)`. In particular, when `r₀ = ⌊c_exp * n⌋` (family existence cited in `L02`, `[McK81]/[CRVW02]`), this yields explicit `Ω(√n)` semantic width over `char(F) = 0` (and `min(char(F) - 1, Ω(√n))` in positive characteristic).",
+      "line": 642,
+      "direct_cited_input": null,
+      "qualified_name": "ProofHierarchies.Paper.thm_3_2b_wphp_separation",
+      "file": "ProofHierarchies/Paper/Statements.lean",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "checks": [],
+      "status": "PROVED"
+    },
+    {
+      "name": "thm_3_2b_flow3_separation",
+      "doc": "Theorem 3.2(b), Bullet 2 (`Φ_{flow,3} = Flow_0(G⃗, s) ∘ MAJ_3`): for an Eulerian orientation `G⃗` of a `4`-regular `α`-expander `H` on `n` vertices (`n ≥ 4`, `n > 40 / α`), `Flow_0(G⃗, s)` admits an Atserias--Dalmau `D`-extendable family with `D = ⌈α n / 8⌉ - 2`; over every field `F`, `NS/F` refutes `Φ_{flow,3}` in `O(n)` monomials and degree `≤ 12`, `PCR/F` refutes `Φ_{flow,3}` in `O(n)` lines, `O(n log n)` total monomials, and degree `≤ 12`, and `SoS` over `ℝ` refutes `Φ_{flow,3}` with zero squares, `O(n)` monomials, and degree `≤ 12`; while every binary semantic `w-Res(lin_F)` refutation requires `¬ ((char(F) = 0 ∨ w < char(F)) ∧ 3 * w^2 + 8 ≤ D)`.",
+      "line": 686,
+      "direct_cited_input": null,
+      "qualified_name": "ProofHierarchies.Paper.thm_3_2b_flow3_separation",
+      "file": "ProofHierarchies/Paper/Statements.lean",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "checks": [],
+      "status": "PROVED"
+    },
+    {
+      "name": "thm_3_2b_tseitin_cross_char",
+      "doc": "Theorem 3.2(b), Bullet 3 (`Φ_p = Tseitin_p^{bool}(G⃗, s) ∘ G^(p)`): for every prime `p ≥ 2` and Eulerian orientation `G⃗` of a `4`-regular `α`-expander `H` (`n ≥ 4`, `n > 40 / α`), syntactic `(4p + 5)-Res(lin_{F_p})` refutes `Φ_p` in `O_p(n)` lines, `NS/F_p` refutes `Φ_p` in `O_p(n)` monomials and degree `≤ 4(p + 1)`, and `PCR/F_p` refutes `Φ_p` in `O_p(n)` lines, `O_p(n log n)` total monomials, and degree `≤ 4(p + 1)`, whereas every binary semantic `w-Res(lin_F)` refutation over any field `F` with `char(F) ≠ p` requires `¬ ((char(F) = 0 ∨ w < char(F)) ∧ 3 * w^2 + 8 ≤ ⌈α n / 8⌉ - 2)`.",
+      "line": 719,
+      "direct_cited_input": null,
+      "qualified_name": "ProofHierarchies.Paper.thm_3_2b_tseitin_cross_char",
+      "file": "ProofHierarchies/Paper/Statements.lean",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "checks": [],
+      "status": "PROVED"
+    },
+    {
+      "name": "thm_4_1a_boolean_lebesgue_barrier",
+      "doc": "Theorem 4.1(a): Exact Boolean Lebesgue-measure barrier. For every `0-1` set/polytope `P ⊆ [0, 1]^N` of affine dimension `d = dim(aff(P)) ≥ 1`, there exists a coordinate `j : Fin N` such that for any base point `p₀ ∈ P` and any additive Haar (`d`-dimensional Lebesgue) measure `μ` on `vectorSpan ℝ P`, `μ(P \\ I_j) = 0`.",
+      "line": 754,
+      "direct_cited_input": null,
+      "qualified_name": "ProofHierarchies.Paper.thm_4_1a_boolean_lebesgue_barrier",
+      "file": "ProofHierarchies/Paper/Statements.lean",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "checks": [],
+      "status": "PROVED"
+    },
+    {
+      "name": "thm_4_1b_eisenstein_geometry",
+      "doc": "Theorem 4.1(b), geometry, volume, integer-emptiness, and LP bit-length of `P_int(d, K)`: for every `d ≥ 2` and `K ≥ 1`: 1. `P_int(d, K) ⊂ (0, 2K + 1)^d`; 2. `volume(P_int(d, K)) = K * (2Q)^{-(d-1)} > 0`; 3. `P_int(d, K) ∩ ℤ^d = ∅`; 4. `eisenLPBitLen d K = Θ(d^2 log d + d log K)`.",
+      "line": 769,
+      "direct_cited_input": null,
+      "qualified_name": "ProofHierarchies.Paper.thm_4_1b_eisenstein_geometry",
+      "file": "ProofHierarchies/Paper/Statements.lean",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "checks": [],
+      "status": "PROVED"
+    },
+    {
+      "name": "thm_4_1b_binary_one_round",
+      "doc": "Theorem 4.1(b), `1`-round binary refutation: for every `d ≥ 2` and `K ≥ 1`, `P_int(d, K)` lies strictly inside the single open integer unit slab `openIntSlab (eisenBinNormal d K hd) (eisenBinOffset d K hd)` with explicit normal `a_bin = (-q₁, Q, 0, ..., 0)` and offset `b_bin = (Q - q₁ - 1) / 2`, certifying literal `1`-round refutation in unrestricted binary `CG`, `SC`, `GMI`, `MIR`, and a depth-`1` `SP` tree whose root normal is literally `a_bin`.",
+      "line": 787,
+      "direct_cited_input": null,
+      "qualified_name": "ProofHierarchies.Paper.thm_4_1b_binary_one_round",
+      "file": "ProofHierarchies/Paper/Statements.lean",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "checks": [],
+      "status": "PROVED"
+    },
+    {
+      "name": "thm_4_1b_eisenstein_norm_lower",
+      "doc": "Theorem 4.1(b), Eisenstein irreducibility and Diophantine lower bound: for `d ≥ 2`, `K ≥ 1`, `1 ≤ M` with `(M : ℝ) ^ (d - 1) ≤ K`: `X^d - 2` is irreducible over `ℚ`, and every nonzero `a ∈ [-M, M]^d ∩ ℤ^d` satisfies `|aᵀ v| > (2dM)^{-(d-1)}` and `|aᵀ ṽ| > 1 / (2 (2dM)^{d-1})`.",
+      "line": 804,
+      "direct_cited_input": null,
+      "qualified_name": "ProofHierarchies.Paper.thm_4_1b_eisenstein_norm_lower",
+      "file": "ProofHierarchies/Paper/Statements.lean",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "checks": [],
+      "status": "PROVED"
+    },
+    {
+      "name": "thm_4_1b_M_bounded_lower",
+      "doc": "Theorem 4.1(b), `M`-bounded lower bounds and uniform `1`-vs.-`2^{Ω(L_LP / d)}` cliff: for `d ≥ 2`, `K ≥ 1`, `1 ≤ M` with `M^{d-1} ≤ K`, and `k ≥ 1`: 1. Every `M`-bounded real-semantic `Res(SoS)/Res(CP)/SP/SC` refutation (`k = 1`) requires `> K / (2 (2dM)^{d-1})` integrality steps (and every `PolySPTree M (P_int d K hd)` embeds into `RealSemRefutation _ M 1` with `steps ≤ T.size`, yielding the same size bound); 2. Every `M`-bounded `k`-branch `Cross_k` refutation requires `> K / (2 k (2dM)^{d-1})` steps; 3. Split-normal `M`-bounded `SC`, `GMI`, `MIR`, and `CG` all require rank `> K / (4 (2dM)^{d-1})`; 4. Uniformly across all `d ≥ 2, M ≥ 1, k ≥ 1, K ≥ (2dM)^{2d}`, `(k : ℝ) * (π.steps : ℝ) ≥ 2^{c * L_LP / d}` for a universal constant `c > 0` (giving `2^{c * L_LP / d}` directly at `k = 1`, and for every fixed `k ≥ 1`, `∃ c_k > 0, K₀, K₀ ≤ K ∧ (2dM)^{2d} ≤ K → π.steps ≥ 2^{c_k * L_LP / d}`).",
+      "line": 824,
+      "direct_cited_input": null,
+      "qualified_name": "ProofHierarchies.Paper.thm_4_1b_M_bounded_lower",
+      "file": "ProofHierarchies/Paper/Statements.lean",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "checks": [],
+      "status": "PROVED"
+    },
+    {
+      "name": "thm_4_1b_dirichlet_matching_upper",
+      "doc": "Theorem 4.1(b), matching Dirichlet upper bounds (`M`-bounded `SP` size/depth and split-normal `M`-bounded `CG`, `SC`, `GMI`, `MIR` rank): for every `d ≥ 2`, `K ≥ 1`, `1 ≤ M` with `M^{d-1} ≤ K`: 1. There exists an integer normal `a^* ∈ ℤ^d` with `‖a^*‖_∞ ≤ M` and `0 < a^{*⊤} ṽ ≤ (4d)^{d-1} / M^{d-1}`; 2. There exists an `M`-bounded `SP` refutation of `P_int(d, K)` of size `O_d(K / M^{d-1})` and depth `O(d log d + log K)`; 3. Split-normal `M`-bounded `CG`, `SC`, `GMI`, and `MIR` all refute `P_int(d, K)` in at most `4 * L_0 + 1` rounds (`L_0 = ⌊(4d)^{d-1} K / M^{d-1}⌋ + 2`).",
+      "line": 861,
+      "direct_cited_input": null,
+      "qualified_name": "ProofHierarchies.Paper.thm_4_1b_dirichlet_matching_upper",
+      "file": "ProofHierarchies/Paper/Statements.lean",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "checks": [],
+      "status": "PROVED"
+    }
+  ],
+  "computer_checks": [],
+  "not_formalized": []
+}

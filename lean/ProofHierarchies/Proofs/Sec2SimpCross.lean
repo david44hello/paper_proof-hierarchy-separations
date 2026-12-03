@@ -1,5 +1,10 @@
 -- Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
-import ProofHierarchies.Proofs.Sec2Compilers
+module
+
+public import ProofHierarchies.Proofs.Sec2Compilers
+
+set_option backward.proofsInPublic true
+@[expose] public section
 
 /-!
 # Section 2.1(b) — Zero-Multiplier-Blowup Compilers for `Simp_k` (`SC`) and `Cross` (`C08`, `C09`)

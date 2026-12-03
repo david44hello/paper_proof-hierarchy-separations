@@ -1,0 +1,34 @@
+{
+  "challenge_module": "RegistryChallenge",
+  "solution_module": "RegistrySolution",
+  "theorem_names": [
+    "ProofHierarchies.Paper.thm_2_1a_directed_rescp3",
+    "ProofHierarchies.Paper.thm_2_1a_directed_rescp2_sc",
+    "ProofHierarchies.Paper.thm_2_1a_exp_separation",
+    "ProofHierarchies.Paper.thm_2_2_flow_unsat",
+    "ProofHierarchies.Paper.atserias_dalmau_width",
+    "ProofHierarchies.Paper.thm_2_2a_flow_width",
+    "ProofHierarchies.Paper.thm_2_2b_all_field_alg_upper",
+    "ProofHierarchies.Paper.thm_2_2c_gfphp_upper",
+    "ProofHierarchies.Paper.lem_3_1a_sumset_growth",
+    "ProofHierarchies.Paper.lem_3_1b_hall_chain",
+    "ProofHierarchies.Paper.thm_3_2_gadgets_active_pair",
+    "ProofHierarchies.Paper.thm_3_2a_universal_width_lifting",
+    "ProofHierarchies.Paper.thm_3_2b_wphp_separation",
+    "ProofHierarchies.Paper.thm_3_2b_flow3_separation",
+    "ProofHierarchies.Paper.thm_3_2b_tseitin_cross_char",
+    "ProofHierarchies.Paper.thm_4_1a_boolean_lebesgue_barrier",
+    "ProofHierarchies.Paper.thm_4_1b_eisenstein_geometry",
+    "ProofHierarchies.Paper.thm_4_1b_binary_one_round",
+    "ProofHierarchies.Paper.thm_4_1b_eisenstein_norm_lower",
+    "ProofHierarchies.Paper.thm_4_1b_M_bounded_lower",
+    "ProofHierarchies.Paper.thm_4_1b_dirichlet_matching_upper"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}

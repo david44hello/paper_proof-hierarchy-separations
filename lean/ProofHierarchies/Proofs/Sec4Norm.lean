@@ -1,10 +1,15 @@
 -- Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
-import ProofHierarchies.Proofs.Sec4Shape
-import Mathlib.Algebra.Polynomial.OfFn
-import Mathlib.RingTheory.Polynomial.Eisenstein.Criterion
-import Mathlib.RingTheory.Polynomial.GaussLemma
-import Mathlib.RingTheory.Polynomial.Resultant.Basic
-import Mathlib.Analysis.Complex.Polynomial.Basic
+module
+
+public import ProofHierarchies.Proofs.Sec4Shape
+public import Mathlib.Algebra.Polynomial.OfFn
+public import Mathlib.RingTheory.Polynomial.Eisenstein.Criterion
+public import Mathlib.RingTheory.Polynomial.GaussLemma
+public import Mathlib.RingTheory.Polynomial.Resultant.Basic
+public import Mathlib.Analysis.Complex.Polynomial.Basic
+
+set_option backward.proofsInPublic true
+@[expose] public section
 
 namespace ProofHierarchies.Proofs
 

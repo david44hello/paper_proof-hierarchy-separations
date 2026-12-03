@@ -1,10 +1,15 @@
 -- Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
-import ProofHierarchies.Defs.AlgebraicFlow
-import ProofHierarchies.Proofs.Sec2FlowWidth
-import ProofHierarchies.Proofs.Sec2SemCPAndFPHP
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
+module
+
+public import ProofHierarchies.Defs.AlgebraicFlow
+public import ProofHierarchies.Proofs.Sec2FlowWidth
+public import ProofHierarchies.Proofs.Sec2SemCPAndFPHP
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Ring
+
+set_option backward.proofsInPublic true
+@[expose] public section
 
 /-!
 # Section 2.2(b) & (c) — All-Field Algebraic Upper Bounds (`C14`) & Bidirectional Incomparability (`C17`)

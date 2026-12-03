@@ -1,7 +1,12 @@
 -- Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
-import Mathlib.Data.Finset.Card
-import Mathlib.Data.Finset.Union
-import Mathlib.Tactic
+module
+
+public import Mathlib.Data.Finset.Card
+public import Mathlib.Data.Finset.Union
+public import Mathlib.Tactic
+
+set_option backward.proofsInPublic true
+@[expose] public section
 
 namespace ProofHierarchies.Proofs
 

@@ -1,7 +1,12 @@
 -- Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
-import ProofHierarchies.Defs.CuttingPlanes
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
+module
+
+public import ProofHierarchies.Defs.CuttingPlanes
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Ring
+
+set_option backward.proofsInPublic true
+@[expose] public section
 
 /-!
 # Section 2.1(b) — Zero-Blowup Compilers (`C07`, `C08`, `C09`)

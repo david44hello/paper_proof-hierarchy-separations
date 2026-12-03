@@ -1,12 +1,17 @@
 -- Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
-import ProofHierarchies.Defs.CNF
-import ProofHierarchies.Defs.CuttingPlanes
-import ProofHierarchies.Defs.AlgebraicFlow
-import ProofHierarchies.Defs.HallWidth
-import ProofHierarchies.Defs.Eisenstein
-import Mathlib.RingTheory.Polynomial.Eisenstein.Basic
-import Mathlib.Data.Nat.Prime.Defs
-import Mathlib.FieldTheory.Finite.Basic
+module
+
+public import ProofHierarchies.Defs.CNF
+public import ProofHierarchies.Defs.CuttingPlanes
+public import ProofHierarchies.Defs.AlgebraicFlow
+public import ProofHierarchies.Defs.HallWidth
+public import ProofHierarchies.Defs.Eisenstein
+public import Mathlib.RingTheory.Polynomial.Eisenstein.Basic
+public import Mathlib.Data.Nat.Prime.Defs
+public import Mathlib.FieldTheory.Finite.Basic
+
+set_option backward.proofsInPublic true
+@[expose] public section
 
 /-!
 # Formal Statements of All Results in the Focused Paper
@@ -625,7 +630,7 @@ theorem thm_3_2b_wphp_separation
       (_hdegV : ∀ v : V, (H.holeEdges v).card = 2 * D₀)
       (_hexp : ∀ S : Finset U, S.card ≤ r₀ → 2 * S.card ≤ (H.neighbors S).card)
       (_hr₀ : 2 * D₀ ≤ r₀ / 6),
-      let G := bandGadget D₀ (by omega)
+      let G := bandGadget D₀ (Nat.le_trans (Nat.le_succ_of_le (Nat.le_succ_of_le (Nat.le_succ 1))) hD₀)
       let Φ := liftCNF (wphpCNF H) G
       Nonempty (ADFamily (wphpCNF H) (r₀ / 6)) ∧
       (∃ π : CPRefutation Φ,
@@ -642,7 +647,7 @@ theorem thm_3_2b_wphp_separation
           (∀ u : U, (H.pigeonEdges u).card = D₀) →
           (∀ v : V, (H.holeEdges v).card = 2 * D₀) →
           (∀ S : Finset U, S.card ≤ Nat.floor (c_exp * (n : ℝ)) → 2 * S.card ≤ (H.neighbors S).card) →
-          let G := bandGadget D₀ (by omega)
+          let G := bandGadget D₀ (Nat.le_trans (Nat.le_succ_of_le (Nat.le_succ_of_le (Nat.le_succ 1))) hD₀)
           let Φ := liftCNF (wphpCNF H) G
           ∀ (F : Type) [Field F] [DecidableEq F] (w : ℕ)
             (_π : SemResLinRefutation F Φ 2 w),
@@ -761,7 +766,7 @@ slab `openIntSlab (eisenBinNormal d K hd) (eisenBinOffset d K hd)` with explicit
 whose root normal is literally `a_bin`. -/
 theorem thm_4_1b_binary_one_round
     (d K : ℕ) (hd : 2 ≤ d) (hK : 1 ≤ K) :
-    let M_bin := max (eisenQ d K) (eisenQCoeff d K ⟨1, by omega⟩)
+    let M_bin := max (eisenQ d K) (eisenQCoeff d K ⟨1, Nat.lt_of_lt_of_le Nat.one_lt_two hd⟩)
     P_int d K hd ⊆ openIntSlab (eisenBinNormal d K hd) (eisenBinOffset d K hd) ∧
     intInfNorm (eisenBinNormal d K hd) ≤ M_bin ∧
     cgClosureIter M_bin 1 (P_int d K hd) = ∅ ∧

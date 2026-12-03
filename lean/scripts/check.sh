@@ -15,13 +15,26 @@ scan_sources() {
     [[ -d "$source_dir" ]] || { echo "ERROR: missing source directory: $source_dir" >&2; return 2; }
     # Deliberately conservative: forbidden words in comments/strings also fail.
     # Scan hidden/untracked Lean files too; dependencies, Git data, and root backups are excluded.
+    # RegistryChallenge.lean is the standalone Palomar open-proof challenge file (`sorry` only);
+    # exclude it from the `sorry` scan while still banning every other forbidden construct in it.
     (cd "$source_dir" && rg --hidden --no-ignore -n -w --glob '*.lean' \
-        --glob '!.lake/**' --glob '!.git/**' --glob '!versions/**' "$forbidden" .) || status=$?
+        --glob '!.lake/**' --glob '!.git/**' --glob '!versions/**' \
+        --glob '!RegistryChallenge.lean' "$forbidden" .) || status=$?
     if (( status == 0 )); then
         echo 'ERROR: proof hole or forbidden proof construct in local Lean sources.' >&2
         failed=1
     elif (( status != 1 )); then
         return "$status"
+    fi
+    if [[ -f "$source_dir/RegistryChallenge.lean" ]]; then
+        status=0
+        (cd "$source_dir" && rg -n -w "${forbidden#sorry|}" RegistryChallenge.lean) || status=$?
+        if (( status == 0 )); then
+            echo 'ERROR: forbidden proof construct in RegistryChallenge.lean.' >&2
+            failed=1
+        elif (( status != 1 )); then
+            return "$status"
+        fi
     fi
     status=0
     (cd "$source_dir" && rg --hidden --no-ignore -n -w --glob '*.lean' \

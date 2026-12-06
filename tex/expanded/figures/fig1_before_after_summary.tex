@@ -5,74 +5,142 @@
   font=\footnotesize,
   panel/.style={draw=black!35, rounded corners=5pt, fill=white, inner sep=0pt},
   hdr/.style={font=\small\bfseries, anchor=west},
-  beforebox/.style={draw=opengrey, fill=opengreyfill, rounded corners=3pt, inner sep=5.5pt, align=left, font=\footnotesize},
-  afterbox/.style={draw=okgreen, fill=okgreenfill, rounded corners=3pt, inner sep=5.5pt, align=left, font=\footnotesize},
-  failpill/.style={draw=failred, fill=failredfill, rounded corners=2.5pt, inner sep=3pt, font=\scriptsize\bfseries, text=failred!85!black},
-  okpill/.style={draw=okgreen, fill=okgreenfill, rounded corners=2.5pt, inner sep=3pt, font=\scriptsize\bfseries, text=okgreen!85!black},
-  arr/.style={-{Stealth[length=2.8mm]}, very thick, accentblue}
+  subhdr/.style={font=\scriptsize\bfseries, anchor=west},
+  priorok/.style={draw=okgreen!75, thick, fill=okgreenfill, rounded corners=2pt, align=center, font=\scriptsize, inner sep=2.5pt},
+  newok/.style={draw=newgreen, very thick, fill=newgreenfill, postaction={pattern=north east lines, pattern color=newgreen!25}, rounded corners=2pt, align=center, font=\scriptsize, inner sep=2.5pt},
+  openbox/.style={draw=opengrey, dashed, thick, fill=opengreyfill, rounded corners=2pt, align=center, font=\scriptsize, text=black!80, inner sep=2.5pt},
+  barrier/.style={draw=failred, very thick, double=white, double distance=0.7pt, fill=failredfill, rounded corners=2.5pt, align=center, font=\scriptsize\bfseries, text=failred!55!black, inner sep=3pt},
+  arr/.style={-{Stealth[length=2.8mm]}, very thick, accentblue},
+  sepa/.style={{Stealth[length=2.0mm]}-{Stealth[length=2.0mm]}, very thick, failred!85!black, dashed}
 ]
 
-\draw[panel] (0.0, 14.3) rectangle (19.6, 21.8);
-\node[hdr] at (0.40, 21.30) {(a) Geometric vs.\ Algebraic Proof Separations \& Compilers (Section~\ref{sec:geom-alg}: Thms.~\ref{thm:rescp-tseitin}--\ref{thm:flow-lifting})};
+\node[priorok, minimum height=0.46cm, inner xsep=8pt] at (2.8, 22.35) {\textbf{Proved (prior)}};
+\node[openbox, minimum height=0.46cm, inner xsep=8pt] at (7.5, 22.35) {\textbf{Open / limited} (\textbf{?})};
+\node[newok, minimum height=0.46cm, inner xsep=8pt] at (12.2, 22.35) {\textbf{NEW (this paper)}};
+\node[barrier, minimum height=0.46cm, inner xsep=8pt] at (16.9, 22.35) {\textbf{Barrier / $\perp_{\exp}$}};
 
-\node[anchor=west, font=\footnotesize\bfseries, text=black!75] at (0.40, 20.62) {BEFORE (Prior work~\cite{GHP02,HK06,RT08,GGKS18,GKRS19}):};
-\node[beforebox, text width=8.55cm, anchor=north west] at (0.40, 20.32) {
-  \textbf{Unary $R(\mathrm{CP}^*)$ on Tseitin:} Width-$4$ unary refutation known only for undirected $\mathrm{Tseitin}_2$~\cite{HK06}; $R(\mathrm{lin}) \ge_p R(\mathrm{CP}^*)$ known~\cite{RT08}, converse \& general cut compilers open.\\[4pt]
-  \textbf{All-field $\mathrm{NS}/\F$ vs.\ $\mathrm{CP}$:} Flow formula $F_{G,\R}^{\mathrm{bool}}\circ\mathrm{IND}_m$ gave degree-$O(\log n)$ (quasipolynomial size) at large unspecified degree~\cite{GKRS19,GGKS18}.
-};
+\draw[panel] (0.0, 14.55) rectangle (19.6, 21.85);
+\node[hdr] at (0.35, 21.40) {(a) Unary $\mathrm{Res}(\mathrm{CP}^*)$ on $\mathrm{Tseitin}_p$ \& All-Field $\mathrm{NS}/\F,\mathrm{PCR}/\F$ vs.\ $\mathrm{CP}/\mathrm{SC}/\mathrm{SP}^*$ (Thms.~\ref{thm:rescp-tseitin}--\ref{thm:flow-lifting})};
 
-\draw[arr] (9.35, 18.00) -- (10.15, 18.00);
+\node[subhdr, text=black!75] at (0.35, 20.80) {BEFORE (Prior work~\cite{GHP02,HK06,RT08,GGKS18,GKRS19})};
+\node[font=\scriptsize\bfseries, anchor=west] at (0.35, 20.32) {1.\ Unary $\mathrm{Res}(\mathrm{CP}^*)$ on $\mathrm{Tseitin}_p$:};
+\node[font=\scriptsize, text=black!70] at (3.25, 19.90) {$p{=}2$ undir.};
+\node[font=\scriptsize, text=black!70] at (5.50, 19.90) {$p{=}2$ dir.};
+\node[font=\scriptsize, text=black!70] at (7.75, 19.90) {all $p{\ge}3$ dir.};
+\node[font=\scriptsize\bfseries, anchor=east] at (2.10, 19.30) {$w{=}4$};
+\node[font=\scriptsize\bfseries, anchor=east] at (2.10, 18.42) {$w{=}3$, $2{+}\mathrm{SC}^*$};
+\node[priorok, minimum width=2.05cm, minimum height=0.70cm] at (3.25, 19.30) {\textbf{Proved}~\cite{HK06}\\$O(n^2)$};
+\node[openbox, minimum width=2.05cm, minimum height=0.70cm] at (5.50, 19.30) {\textbf{?}};
+\node[openbox, minimum width=2.05cm, minimum height=0.70cm] at (7.75, 19.30) {\textbf{?}};
+\node[openbox, minimum width=2.05cm, minimum height=0.70cm] at (3.25, 18.42) {\textbf{?}};
+\node[openbox, minimum width=2.05cm, minimum height=0.70cm] at (5.50, 18.42) {\textbf{?}};
+\node[openbox, minimum width=2.05cm, minimum height=0.70cm] at (7.75, 18.42) {\textbf{?}};
 
-\node[anchor=west, font=\footnotesize\bfseries, text=okgreen!80!black] at (10.45, 20.62) {AFTER (Thms.~\ref{thm:rescp-tseitin} \&~\ref{thm:flow-lifting}):};
-\node[afterbox, text width=8.55cm, anchor=north west] at (10.45, 20.32) {
-  \textbf{Width $3$ (and $2$ with $\mathrm{SC}^*$) for ALL $p \ge 2$:} Directed $\mathrm{Tseitin}_p$ in $O_p(n^2)$ lines, max DP coeff~$1$, \textbf{zero $\mathrm{DIV}$} for $p \in \{2,3\}$; zero-blowup compilers from $\mathrm{Res}(\mathrm{lin}_\Z), \mathrm{SC}, \mathrm{Cross}, \mathrm{Simp}_k$.\\[4pt]
-  \textbf{Explicit $\operatorname{poly}(n)$ monomial size over EVERY $\F$:} Fixed degree-$6$ residual-cut width + $O(nm^6\log m)$ $\mathrm{PCR}/\F, \mathrm{NSR}/\F$ vs.\ $2^{\Omega(n)}$ $\mathrm{CP}/\mathrm{SC}$ \& $2^{\Omega(\sqrt{n})}$ $\mathrm{SP}^*$; paired with $G\text{-}\mathrm{FPHP}^{n+1}_n$.
-};
+\node[font=\scriptsize\bfseries, anchor=west] at (0.35, 17.64) {2.\ Flow separation \& cut compilers:};
+\node[openbox, text width=2.45cm, align=center, minimum height=0.80cm, anchor=west] (bAlg) at (0.35, 16.86) {$\mathrm{NS}/\F,\mathrm{PCR}/\F$\\deg $O(\log n)$~\cite{GKRS19}};
+\node[openbox, text width=2.45cm, align=center, minimum height=0.80cm, anchor=east] (bGeo) at (8.95, 16.86) {$\mathrm{CP},\mathrm{SC},\mathrm{SP}^*$\\$G$-FPHP vs.\ Flow};
+\draw[opengrey, thick, dashed, <->] (bAlg.east) -- node[above, font=\scriptsize, text=black!75] {quasipoly \textbf{?}} (bGeo.west);
+\node[priorok, text width=3.55cm, align=center, minimum height=0.56cm, anchor=west] at (0.35, 15.86) {$R(\mathrm{lin}) \ge_p R(\mathrm{CP}^*)$~\cite{RT08}};
+\node[openbox, text width=4.55cm, align=center, minimum height=0.56cm, anchor=east] at (8.95, 15.86) {converse \& $\mathrm{SC}/\mathrm{Cross}$ compilers \textbf{?}};
 
-\node[okpill] at (5.15, 15.05) {$3\text{-}\mathrm{NF}\text{-}\mathrm{Res}(\mathrm{CP}^*)$ beats $\mathrm{Res}, \mathrm{PCR}/\Q, \mathrm{PCR}/\F_q\,(q\text{ odd}), \mathrm{SoS}$};
-\node[okpill] at (14.40, 15.05) {$\mathrm{NS}/\F, \mathrm{PCR}/\F \;\perp_{\exp}\; \mathrm{CP}, \mathrm{SC}, \mathrm{GMI}, \mathrm{MIR}, \mathrm{SP}^*$ ($\forall \F$)};
+\draw[arr] (9.20, 18.0) -- (10.10, 18.0);
 
-\draw[panel] (0.0, 7.1) rectangle (19.6, 13.8);
-\node[hdr] at (0.40, 13.30) {(b) Field-Universal DAG Semantic Width Lifting for $w\text{-}\mathrm{Res}(\mathrm{lin}_{\F})$ (Section~\ref{sec:hall-width}: Thm.~\ref{thm:hall-width})};
+\node[subhdr, text=okgreen!80!black] at (10.35, 20.80) {AFTER (Thms.~\ref{thm:rescp-tseitin} \&~\ref{thm:flow-lifting})};
+\node[font=\scriptsize\bfseries, anchor=west] at (10.35, 20.32) {1.\ Unary $\mathrm{Res}(\mathrm{CP}^*)$ on $\mathrm{Tseitin}_p$ ($O_p(n^2)$, DP coeff $\le 1$):};
+\node[font=\scriptsize, text=black!70] at (13.35, 19.90) {$p{=}2$ undir.};
+\node[font=\scriptsize, text=black!70] at (15.65, 19.90) {$p{=}2$ dir.};
+\node[font=\scriptsize, text=black!70] at (17.95, 19.90) {all $p{\ge}3$ dir.};
+\node[font=\scriptsize\bfseries, anchor=east] at (12.18, 19.30) {$w{=}4$};
+\node[font=\scriptsize\bfseries, anchor=east] at (12.18, 18.42) {$w{=}3$, $2{+}\mathrm{SC}^*$};
+\node[priorok, minimum width=2.05cm, minimum height=0.70cm] at (13.35, 19.30) {\textbf{Proved}~\cite{HK06}\\$O(n^2)$};
+\node[newok, minimum width=2.05cm, minimum height=0.70cm] at (15.65, 19.30) {\textbf{NEW}\\$O(n^2)$};
+\node[newok, minimum width=2.05cm, minimum height=0.70cm] at (17.95, 19.30) {\textbf{NEW}\\$O_p(n^2)$};
+\node[newok, minimum width=2.05cm, minimum height=0.70cm] at (13.35, 18.42) {\textbf{NEW}\\$O(n^2)$};
+\node[newok, minimum width=2.05cm, minimum height=0.70cm] at (15.65, 18.42) {\textbf{NEW}\\$0$-$\mathrm{DIV}$};
+\node[newok, minimum width=2.05cm, minimum height=0.70cm] at (17.95, 18.42) {\textbf{NEW}\\$O_p(n^2)$};
 
-\node[anchor=west, font=\footnotesize\bfseries, text=black!75] at (0.40, 12.62) {BEFORE (Prior work~\cite{GK18,IS20,PT21,Part22,EGI25,dREGR26}):};
-\node[beforebox, text width=8.55cm, anchor=north west] at (0.40, 12.32) {
-  \textbf{Finite field $\F_2$ only:} Width bounds via $\mathrm{PC}/\F_2$ degree~\cite{GK18,IS20} or direct $\F_2$ rank on $\mathrm{BPHP}$~\cite{EGI25}.\\[4pt]
-  \textbf{Characteristic $0$ \& general $\F_p$:} $\mathrm{PC}$ degree fails~\cite{PT21}; prior DAG bounds held only for non-CNF exponential-coeff.\ formulas~\cite{PT21,Part22}, or tree-like bounded-line systems~\cite{dREGR26}.
-};
+\node[font=\scriptsize\bfseries, anchor=west] at (10.35, 17.64) {2.\ All-field poly size \& bounded-blowup compilers:};
+\node[newok, text width=2.55cm, align=center, minimum height=0.80cm, anchor=west] (aAlg) at (10.35, 16.86) {\textbf{NEW} poly $\forall\F$\\deg-$6$ $\mathrm{NS}/\mathrm{PCR}$};
+\node[newok, text width=2.55cm, align=center, minimum height=0.80cm, anchor=east] (aGeo) at (19.25, 16.86) {$\mathrm{CP},\mathrm{SC},\mathrm{SP}^*$\\$O(n)$ $G$-FPHP};
+\draw[sepa] (aAlg.east) -- node[above, font=\scriptsize\bfseries, text=failred!75!black] {$\perp_{\exp}$ ($\forall\F$)} node[below, font=\scriptsize, text=failred!70!black] {$2^{\Omega(n)}$ / $2^{\Omega(\sqrt{n})}$} (aGeo.west);
+\node[priorok, text width=3.15cm, align=center, minimum height=0.56cm, anchor=west] at (10.35, 15.86) {$R(\mathrm{lin}) \ge_p R(\mathrm{CP}^*)$~\cite{RT08}};
+\node[newok, text width=5.20cm, align=center, minimum height=0.56cm, anchor=east] at (19.25, 15.86) {\textbf{NEW} compilers: $\mathrm{Res}(\mathrm{lin}_\Z),\mathrm{SC},\mathrm{Cross},\mathrm{Simp}_k$};
 
-\draw[arr] (9.35, 10.25) -- (10.15, 10.25);
+\node[barrier, text width=18.5cm, align=center, minimum height=0.46cm] at (9.80, 15.00) {$3$-$\mathrm{NF}$-$\mathrm{Res}(\mathrm{CP}^*)$ beats $\mathrm{Res},\mathrm{PCR}/\Q,\mathrm{PCR}/\F_q\,(q\text{ odd}),\mathrm{SoS}$ \quad\&\quad $\mathrm{NS}/\F,\mathrm{PCR}/\F \perp_{\exp} \mathrm{CP},\mathrm{SC},\mathrm{GMI},\mathrm{MIR},\mathrm{SP}^*$ ($\forall\F$)};
 
-\node[anchor=west, font=\footnotesize\bfseries, text=okgreen!80!black] at (10.45, 12.62) {AFTER (Lem.~\ref{lem:hall-chain} \& Thm.~\ref{thm:hall-width}):};
-\node[afterbox, text width=8.55cm, anchor=north west] at (10.45, 12.32) {
-  \textbf{Every characteristic $p \in \{2,3,\dots,\infty\}$ (incl.\ $\Q,\R,\C$):} Arbitrary-size $r$-premise DAG semantic $w\text{-}\mathrm{Res}(\mathrm{lin}_{\F})$ on $F\circ G$ requires $w > \min(p - 1, \sqrt{(D - rw_0)/(r+1)})$.\\[4pt]
-  \textbf{Boolean CNF separations:} $O(n)$ $\mathrm{CP}^*$ ($H\text{-}\mathrm{WPHP}\circ G_{10}$), $O(n)$ $\mathrm{NS}/\mathrm{PCR}/\mathrm{SoS}$ ($\mathrm{Flow}_0\circ\mathrm{MAJ}_3$), and $O_p(n)$ $\mathrm{Res}(\mathrm{lin}_{\F_p})$ vs.\ $\Omega(\sqrt{n})$ width in char~$0$ \& $q \neq p$.
-};
+\draw[panel] (0.0, 7.65) rectangle (19.6, 14.15);
+\node[hdr] at (0.35, 13.70) {(b) Field-Universal DAG Semantic Width Lifting for $w\text{-}\mathrm{Res}(\mathrm{lin}_{\F})$ (Lem.~\ref{lem:hall-chain} \& Thm.~\ref{thm:hall-width})};
 
-\node[failpill] at (9.80, 7.82) {Universal DAG semantic width barrier: $w > \min(\operatorname{char}(\F)-1,\;\sqrt{(D - rw_0)/(r+1)})$};
+\node[subhdr, text=black!75] at (0.35, 13.06) {BEFORE (Prior work~\cite{GK18,IS20,PT21,Part22,EGI25,dREGR26})};
+\node[font=\scriptsize\bfseries, anchor=west] at (0.35, 12.52) {DAG semantic width bounds by $\operatorname{char}(\F)$:};
+\node[priorok, text width=1.45cm, align=center, minimum height=1.30cm, anchor=west] at (0.35, 11.48) {$\F_2$ ($p{=}2$)\\\textbf{Proved}\\\scriptsize\cite{GK18,IS20,EGI25}};
+\node[openbox, text width=1.25cm, align=center, minimum height=1.30cm, anchor=west] at (2.05, 11.48) {$\F_3$\\($p{=}3$)\\\textbf{?}};
+\node[openbox, text width=1.25cm, align=center, minimum height=1.30cm, anchor=west] at (3.55, 11.48) {$\F_5$\\($p{=}5$)\\\textbf{?}};
+\node[openbox, text width=1.25cm, align=center, minimum height=1.30cm, anchor=west] at (5.05, 11.48) {$\cdots\;\F_p$\\(odd $p$)\\\textbf{?}};
+\node[openbox, text width=2.20cm, align=center, minimum height=1.30cm, anchor=east] at (8.95, 11.48) {$\operatorname{char} 0$ ($\Q,\R,\C$)\\\textbf{?} ($\mathrm{PC}$ fails)};
+\node[openbox, text width=8.42cm, align=center, minimum height=0.78cm, anchor=west] at (0.35, 9.84) {Prior non-$\F_2$ bounds: only non-CNF exp.-coeff.~\cite{PT21,Part22} or tree-like bounded-line~\cite{dREGR26}};
 
-\draw[panel] (0.0, -0.2) rectangle (19.6, 6.6);
-\node[hdr] at (0.40, 6.10) {(c) Exact Integer Eisenstein Cliffs \& Boolean Lebesgue Barrier (Section~\ref{sec:eisenstein}: Thm.~\ref{thm:eisenstein})};
+\draw[arr] (9.20, 10.95) -- (10.10, 10.95);
 
-\node[anchor=west, font=\footnotesize\bfseries, text=black!75] at (0.40, 5.42) {BEFORE (Prior work~\cite{Chv73,CKS90,HK06,DT20,BN26}):};
-\node[beforebox, text width=8.55cm, anchor=north west] at (0.40, 5.12) {
-  \textbf{Fixed dimension $d$:} Unrestricted binary split cuts give $\operatorname{poly}(L_{\mathrm{LP}})$ proofs for rational polytopes~\cite{BN26}; prior large-rank examples used irrational slopes~\cite{Chv73,CKS90} or small $d=2$~\cite{DT20}.\\[4pt]
-  \textbf{Boolean $0$--$1$ gap:} Binary-vs.-unary separation on CNFs open~\cite{HK06}; obstruction to volume lower bounds on $[0,1]^N$ unisolated.
-};
+\node[subhdr, text=okgreen!80!black] at (10.35, 13.06) {AFTER (Lem.~\ref{lem:hall-chain} \& Thm.~\ref{thm:hall-width})};
+\node[font=\scriptsize\bfseries, anchor=west] at (10.35, 12.52) {Universal Hall-chain lifting (arbitrary DAGs, CNFs $F\circ G$):};
+\node[priorok, text width=1.50cm, align=center, minimum height=1.30cm, anchor=west] at (10.35, 11.48) {$\F_2$ ($p{=}2$)\\\textbf{Proved}\\\scriptsize\cite{GK18,IS20,EGI25}};
+\node[newok, text width=1.28cm, align=center, minimum height=1.30cm, anchor=west] at (12.10, 11.48) {$\F_3$\\($p{=}3$)\\\textbf{NEW}};
+\node[newok, text width=1.28cm, align=center, minimum height=1.30cm, anchor=west] at (13.63, 11.48) {$\F_5$\\($p{=}5$)\\\textbf{NEW}};
+\node[newok, text width=1.30cm, align=center, minimum height=1.30cm, anchor=west] at (15.16, 11.48) {$\cdots\;\F_p$\\(odd $p$)\\\textbf{NEW}};
+\node[newok, text width=2.35cm, align=center, minimum height=1.30cm, anchor=east] at (19.25, 11.48) {$\operatorname{char} 0$ ($\Q,\R,\C$)\\\textbf{NEW} ($\Omega(\sqrt{D})$)};
 
-\draw[arr] (9.35, 3.05) -- (10.15, 3.05);
+\node[newok, text width=2.68cm, align=center, minimum height=0.78cm, anchor=west] at (10.35, 9.84) {$O(n)$ $\mathrm{CP}^*$\\$H$-$\mathrm{WPHP}\circ G_{10}$};
+\node[newok, text width=2.76cm, align=center, minimum height=0.78cm] at (14.80, 9.84) {$O(n)$ lines $\mathrm{NS}/\mathrm{PCR}/\mathrm{SoS}$\\$\mathrm{Flow}_0\circ\mathrm{MAJ}_3$};
+\node[newok, text width=2.68cm, align=center, minimum height=0.78cm, anchor=east] at (19.25, 9.84) {$O_p(n)$ $\mathrm{Res}(\mathrm{lin}_{\F_p})$\\vs.\ $\operatorname{char} 0$ \& $q{\neq}p$};
 
-\node[anchor=west, font=\footnotesize\bfseries, text=okgreen!80!black] at (10.45, 5.42) {AFTER (Thm.~\ref{thm:eisenstein}(a,b)):};
-\node[afterbox, text width=8.55cm, anchor=north west] at (10.45, 5.12) {
-  \textbf{Full-dim.\ integer $P_{\mathrm{int}}(d,K)$ ($\forall d \ge 2$):} \textbf{$1$-round} binary $\mathrm{CG}/\mathrm{CP}/\mathrm{SC}/\mathrm{SP}$ vs.\ $> K/(2(2dM)^{d-1}) = 2^{\Omega(L_{\mathrm{LP}}/d)}$ steps in $M$-bdd real-semantic $\mathrm{Res}(\mathrm{SoS})$ \& $\mathrm{Cross}_k$.\\[4pt]
-  \textbf{Tight matching bounds \& $0$--$1$ barrier:} $O(\log K)$ $M$-bdd $\mathrm{SP}$ depth vs.\ $\Theta_d(K/M^{d-1})$ split-normal $\mathrm{CG}/\mathrm{SC}$ rank; single unit slab covers $100\%$ $\mu_d$-measure of any $0$--$1$ polytope.
-};
+\node[barrier, text width=18.5cm, align=center, minimum height=0.54cm] at (9.80, 8.42) {Universal DAG semantic width barrier ($\forall \F$): \quad $w > \min\!\bigl(\operatorname{char}(\F) - 1,\;\sqrt{(D - rw_0)/(r + 1)}\bigr)$};
 
-\node[okpill] at (4.70, 0.55) {$P_{\mathrm{int}}(d,K)$: $1$ binary cut vs.\ $2^{\Omega(L_{\mathrm{LP}}/d)}$ $M$-bdd $\mathrm{Res}(\mathrm{SoS})$};
-\node[failpill] at (14.65, 0.55) {Boolean Lebesgue barrier: $\mu_d(P \setminus I_j) = 0$ on every $0$--$1$ $P$};
+\draw[panel] (0.0, 0.25) rectangle (19.6, 7.25);
+\node[hdr] at (0.35, 6.80) {(c) Full-Dimensional Integer Eisenstein Cliffs \& Exact Boolean Lebesgue-Measure Barrier (Thm.~\ref{thm:eisenstein})};
+
+\node[subhdr, text=black!75] at (0.35, 6.18) {BEFORE (Prior work~\cite{Chv73,CKS90,HK06,DT20,BN26})};
+\node[font=\scriptsize\bfseries, anchor=west] at (0.35, 5.66) {1.\ Fixed dim.\ $d$ polytopes:};
+\node[priorok, text width=2.45cm, align=center, minimum height=1.34cm, anchor=west] at (0.35, 4.70) {\textbf{Proved}~\cite{Chv73,CKS90,DT20}\\irrational slopes\\or small $d{=}2$};
+\node[openbox, text width=2.75cm, align=center, minimum height=1.34cm, anchor=west] at (3.15, 4.70) {Integer $P_{\mathrm{int}}(d,K)$\\all $d \ge 2$:\\\textbf{?} ($1$ vs.\ $2^{\Omega(L_{\mathrm{LP}}/d)}$)};
+
+\node[font=\scriptsize\bfseries, anchor=west] at (6.30, 5.66) {2.\ Boolean $[0,1]^N$:};
+\begin{scope}[shift={(6.30, 4.00)}]
+  \draw[opengrey, dashed, thick, fill=opengreyfill, rounded corners=2pt] (0,0) rectangle (2.65, 1.40);
+  \node[font=\scriptsize\bfseries, text=black!80, align=center] at (1.325, 0.70) {$[0,1]^N$ volume\\obstruction \textbf{?}\\(open~\cite{HK06})};
+\end{scope}
+\node[priorok, text width=8.42cm, align=center, minimum height=0.72cm, anchor=west] at (0.35, 3.12) {Unrestricted binary split cuts: $\operatorname{poly}(L_{\mathrm{LP}})$ in fixed $d$~\cite{BN26}\\(matching $M$-bounded $\mathrm{SP}$ depth vs.\ $\mathrm{CG}/\mathrm{SC}$ rank open)};
+
+\draw[arr] (9.20, 4.45) -- (10.10, 4.45);
+
+\node[subhdr, text=okgreen!80!black] at (10.35, 6.18) {AFTER (Thm.~\ref{thm:eisenstein}(a,b))};
+\node[font=\scriptsize\bfseries, anchor=west] at (10.35, 5.66) {1.\ Integer Eisenstein $P_{\mathrm{int}}(d,K)$ ($\forall d{\ge}2$):};
+\node[priorok, text width=1.80cm, align=center, minimum height=1.34cm, anchor=west] at (10.35, 4.70) {\textbf{Proved}\\irrational /\\small $d{=}2$};
+\begin{scope}[shift={(12.43, 4.01)}]
+  \draw[draw=newgreen, very thick, fill=newgreenfill, postaction={pattern=north east lines, pattern color=newgreen!25}, rounded corners=2pt] (0,0) rectangle (3.92, 1.38);
+  \fill[white, rounded corners=1.2pt] (0.08, 0.08) rectangle (1.22, 1.30);
+  \draw[okgreen!80!black, thick, fill=white] (0.22, 0.18) -- (0.88, 1.24) -- (1.07, 1.10) -- (0.41, 0.12) -- cycle;
+  \draw[failred!80!black, thick] (0.13, 0.46) -- (1.16, 0.60);
+  \draw[failred!80!black, thick] (0.17, 0.80) -- (1.18, 0.94);
+  \node[font=\scriptsize, align=left, anchor=west] at (1.27, 0.69) {\textbf{NEW} ($\forall d{\ge}2$):\\$1$ binary cut vs.\\$2^{\Omega(L_{\mathrm{LP}}/d)}$ $M$-bdd};
+\end{scope}
+
+\node[font=\scriptsize\bfseries, anchor=west] at (16.50, 5.66) {2.\ Boolean $[0,1]^N$:};
+\begin{scope}[shift={(16.50, 4.00)}]
+  \draw[draw=failred, very thick, fill=white] (0,0) rectangle (2.75, 1.40);
+  \fill[failredfill, opacity=0.75] (0.04, 0.04) rectangle (2.71, 1.36);
+  \fill[pattern=north east lines, pattern color=failred!55, opacity=0.75] (0.04, 0.04) rectangle (2.71, 1.36);
+  \draw[black, very thick, fill=white] (0.40, 0.44) -- (2.35, 0.68) -- (2.15, 1.26) -- (0.62, 1.06) -- cycle;
+  \node[font=\scriptsize\bfseries, text=failred!65!black] at (1.38, 0.86) {$I_j \subseteq P$};
+  \node[font=\scriptsize\bfseries, text=failred!65!black, fill=white, inner sep=1.2pt] at (1.38, 0.21) {$\mu_d(P{\setminus}I_j){=}0$};
+\end{scope}
+\node[newok, text width=8.72cm, align=center, minimum height=0.72cm, anchor=west] at (10.35, 3.12) {\textbf{NEW} tight matching bounds: $O_d(\log K)$ $M$-bounded $\mathrm{SP}$ depth\\vs.\ $\Theta_d(K/M^{d-1})$ split-normal $\mathrm{CG}/\mathrm{SC}$ rank};
+
+\node[newok, text width=8.95cm, align=center, minimum height=0.66cm, anchor=west] at (0.35, 1.35) {\textbf{NEW:} $P_{\mathrm{int}}(d,K)$: $1$ binary cut\\vs.\ $> K/(2k(2dM)^{d-1})$ in $\mathrm{Res}(\mathrm{SoS})/\mathrm{Cross}_k$};
+\node[barrier, text width=8.95cm, align=center, minimum height=0.66cm, anchor=east] at (19.25, 1.35) {Boolean barrier: $1$ unit slab covers\\$100\%$ $\mu_d$-measure of any pos.-dim.\ $0$--$1$ $P$};
 
 \end{tikzpicture}%
 }
-\caption{\figonecaption\ Every panel contrasts the prior state of the art (grey: unresolved or limited regimes) against our new theorems (green: positive constructions, compilers, and upper bounds; red: impossibility and lower-bound barriers; $\perp_{\exp}$: bidirectional exponential/superpolynomial incomparability; $^*$: unary coefficients; $D$: Atserias--Dalmau Resolution width; $L_{\mathrm{LP}}$: LP bit-length; DP: dynamic programming). Panel~(a): width-$3$/width-$2$ unary $\mathrm{Res}(\mathrm{CP}^*)$ on directed $\mathrm{Tseitin}_p$, zero-blowup compilers, and polynomial monomial-size all-field $\mathrm{NS}/\F, \mathrm{PCR}/\F$ incomparability with $\mathrm{CP}, \mathrm{SC}, \mathrm{SP}^*$. Panel~(b): universal all-characteristic DAG semantic width lifting for $w\text{-}\mathrm{Res}(\mathrm{lin}_{\F})$ and explicit Boolean CNF separations. Panel~(c): exact integer-coefficient full-dimensional Eisenstein $1$-vs.-$2^{\Omega(L_{\mathrm{LP}}/d)}$ cliffs, tight $\mathrm{SP}$-depth vs.\ split-normal $\mathrm{CG}/\mathrm{SC}$ rank, and the exact Boolean Lebesgue-measure barrier.}
+\caption{\figonecaption\ Light green boxes denote prior results; dashed grey boxes (\textbf{?}) denote open or limited regimes; darker hatched green boxes (\textbf{NEW}) denote our new theorems; double-bordered rose boxes denote impossibility and lower-bound barriers ($\perp_{\exp}$: bidirectional exponential/superpolynomial incomparability; $^*$: unary coefficients; $D$: Atserias--Dalmau Resolution width; $L_{\mathrm{LP}}$: LP bit-length). Panel~(a): unary width-$3$/width-$2$ $\mathrm{Res}(\mathrm{CP}^*)$ on directed $\mathrm{Tseitin}_p$, bounded-blowup compilers, and all-field polynomial monomial-size $\mathrm{NS}/\F,\mathrm{PCR}/\F \perp_{\exp} \mathrm{CP},\mathrm{SC},\mathrm{SP}^*$. Panel~(b): universal all-characteristic DAG semantic width lifting across every field $\F$ and three Boolean CNF separations. Panel~(c): full-dimensional integer Eisenstein $1$-vs.-$2^{\Omega(L_{\mathrm{LP}}/d)}$ cliffs, tight matching bounds, and the exact $[0,1]^N$ unit-slab measure barrier.}
 \label{fig:before-after}
 \end{figure}

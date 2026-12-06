@@ -1,20 +1,37 @@
 \section{Discussion}\label{sec:exp-discussion}
 
-Across Sections~\ref{sec:geom-alg}--\ref{sec:exp-hsos-space}, we have established sharp separations and lower bounds spanning geometric cutting-plane and branch-and-cut proof systems, algebraic refutation systems, real and modular linear-equation resolution, all-modulus Hermitian Sum-of-Squares, and unbounded-weight proof space. Several concrete questions sit directly at the boundary of these results.
+Across Sections~\ref{sec:geom-alg}--\ref{sec:exp-hsos-space}, we have established sharp separations and lower bounds spanning geometric cutting-plane and branch-and-cut proof systems, algebraic refutation systems, real and modular linear-equation resolution, all-modulus Hermitian Sum-of-Squares, and unbounded-weight proof space. The boundaries isolated across both the core and extended sections motivate several natural conjectures and open structural problems.
 
-First, Theorem~\ref{thm:eisenstein}(b) establishes a $1$-versus-$2^{\Omega(L_{\mathrm{LP}}/d)}$ binary-versus-$M$-bounded cliff on full-dimensional integer $P_{\mathrm{int}}(d, K)$, while Theorems~\ref{thm:eisenstein}(a) and~\ref{thm:bisub-fib-bin}(c) isolate both the Boolean Lebesgue-measure obstruction and the binary-fiber barrier on $[0, 1]^N$; separating binary $\mathrm{SP}/\mathrm{CP}$ from unary $\mathrm{SP}^*/\mathrm{CP}^*$ on polynomial-size Boolean CNFs remains a compelling open problem (cf.~\cite{HK06}). Second, Theorem~\ref{thm:sx25-sx26}(a) shows that improving the $2^{\Omega(D^{2/3}/(w(\log D)^{2/3}))}$ tree-like lower bound of Theorem~\ref{thm:treelike-real}(a) on any Boolean gadget via Hall-expanded hyperplane avoidance is strictly equivalent to improving Sauermann and Xu~\cite{SX25} on $f_{\mathrm{ess}}(n)$, whereas Theorem~\ref{thm:sx25-sx26}(b) already achieves exact linear $\Omega(D/r)$ DAG width under variable-nondegeneracy; bridging this gap for unrestricted DAG-like semantic $w\text{-}\mathrm{Res}(\mathrm{lin}_{\R})$ and proving superpolynomial DAG-size lower bounds for unbounded-width $\mathrm{Res}(\mathrm{lin}_{\Q})$ on Boolean CNFs remain natural frontiers. Finally, Theorem~\ref{thm:unbounded-space}(c) handles arbitrary-degree, arbitrary-weight sparse PTFs via monomial-factoring Lindsey partitions, while proving analogous space--download trade-offs for \emph{dense} unbounded-weight degree-$d \ge 2$ PTFs remains open.
+\medskip
+\noindent\textbf{Conjecture~7.1 (Binary versus unary geometric separations on Boolean CNFs).}
+\emph{Unrestricted binary Cutting Planes ($\mathrm{CP}$) and binary Stabbing Planes ($\mathrm{SP}$) are exponentially stronger than their unary counterparts $\mathrm{CP}^*$ and $\mathrm{SP}^*$ on polynomial-size Boolean CNFs.}
+Theorem~\ref{thm:eisenstein}(b) establishes a $1$-versus-$2^{\Omega(L_{\mathrm{LP}}/d)}$ binary-versus-$M$-bounded cliff on full-dimensional integer $P_{\mathrm{int}}(d, K)$, while Theorems~\ref{thm:eisenstein}(a) and~\ref{thm:bisub-fib-bin}(c) isolate both the Boolean Lebesgue-measure obstruction and the binary-fiber barrier on $[0, 1]^N$ (cf.~\cite{HK06}).
+
+\medskip
+\noindent\textbf{Conjecture~7.2 (Linear characteristic-zero semantic width lifting).}
+\emph{For every fixed premise arity $r \ge 2$ and base width $w_0$, unrestricted DAG-like sound semantic $w\text{-}\mathrm{Res}(\mathrm{lin}_{\R})$ on $F \circ G$ requires linear semantic width $w = \Omega(D)$, matching the $\Omega(D/r)$ bound already proved under variable-nondegeneracy.}
+Theorem~\ref{thm:sx25-sx26}(a) shows that improving the $2^{\Omega(D^{2/3}/(w(\log D)^{2/3}))}$ tree-like lower bound of Theorem~\ref{thm:treelike-real}(a) on any Boolean gadget via Hall-expanded hyperplane avoidance is strictly equivalent to improving Sauermann and Xu~\cite{SX25} on $f_{\mathrm{ess}}(n)$, whereas Theorem~\ref{thm:sx25-sx26}(b) already achieves exact linear $\Omega(D/r)$ DAG width under variable-nondegeneracy; bridging this gap for general DAG-like semantic $w\text{-}\mathrm{Res}(\mathrm{lin}_{\R})$ and proving superpolynomial DAG-size lower bounds for unbounded-width $\mathrm{Res}(\mathrm{lin}_{\Q})$ on Boolean CNFs remain central frontiers.
+
+\medskip
+\noindent\textbf{Open Problem~7.3 (Plain width-$2$ unary $\mathrm{Res}(\mathrm{CP}^*)$ on $\mathrm{Tseitin}_2$).}
+Does plain $2\text{-}\mathrm{NF}\text{-}\mathrm{Res}(\mathrm{CP}^*)$ without split-case elimination already refute $3$-regular expander $\mathrm{Tseitin}_2$ in polynomial size, or is width~$3$ (Theorem~\ref{thm:rescp-tseitin}(a)) strictly necessary?
+
+\medskip
+\noindent\textbf{Open Problem~7.4 (Dense unbounded-weight degree-$d$ PTF proof space).}
+Theorem~\ref{thm:unbounded-space}(c) proves arbitrary-degree, arbitrary-weight space--download trade-offs for \emph{sparse} polynomial threshold functions via monomial-factoring Lindsey partitions; extending analogous trade-offs to \emph{dense} unbounded-weight degree-$d \ge 2$ PTFs remains open.
 
 \section*{Acknowledgments}
 This work was done overwhelmingly by AI models, steered by the author in a continuous critical dialogue, variously with Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author takes full responsibility for the paper.
 
-{\small
+{\footnotesize
 \begin{thebibliography}{99}
-\setlength{\itemsep}{2pt}
+\setlength{\itemsep}{1pt}
+\setlength{\parskip}{0pt}
 
 \bibitem{Goel2026P4bFocused}
-D.~Goel,
+{\raggedright D.~Goel,
 \emph{Proof-Hierarchy Separations, Width Lifting, and Integer Coefficient Cliffs},
-preprint, December 2026, \url{https://doi.org/10.5281/zenodo.24738489}
+Hexagon (December 2026): \url{https://hexagonmath.org/2612.00197} --- Zenodo: \url{https://doi.org/10.5281/zenodo.24738489} --- Palomar Registry: \url{https://palomar-registry.org/entry?id=PALOMAR-2026-12-03-000103&version=1}\par}
 
 \bibitem{AR01}
 M.~Alekhnovich and A.~A.~Razborov,
@@ -36,6 +53,11 @@ Proc.\ 9th Innov.\ Theor.\ Comput.\ Sci.\ (ITCS 2018), LIPIcs \textbf{94}, pp.~1
 M.~Ben-Or,
 \emph{Lower bounds for algebraic computation trees},
 Proc.\ 15th ACM Symp.\ Theory Comput.\ (STOC 1983), pp.~80--86.
+
+\bibitem{BSW01}
+E.~Ben-Sasson and A.~Wigderson,
+\emph{Short proofs are narrow---resolution made simple},
+\emph{J.\ ACM} \textbf{48}(2) (2001), 149--169.
 
 \bibitem{BN26}
 A.~Bhardwaj and V.~Narayanan,
@@ -175,19 +197,19 @@ M.~Garl\'ik and L.~A.~Ko\l{}odziejczyk,
 \emph{ACM Trans.\ Comput.\ Logic} \textbf{19}(4) (2018), Art.~29, 1--34.
 
 \bibitem{Goel2026P3}
-D.~Goel,
+{\raggedright D.~Goel,
 \emph{Lower Bounds for Algebraic, Space-Bounded, and Semidefinite Proof Systems},
-preprint, November 2026, \url{https://doi.org/10.5281/zenodo.24685419}
+Hexagon (November 2026): \url{https://hexagonmath.org/2611.01492} --- Zenodo: \url{https://doi.org/10.5281/zenodo.24685419} --- Palomar Registry: \url{https://palomar-registry.org/entry?id=PALOMAR-2026-12-03-000017&version=1}\par}
 
 \bibitem{Goel2026P4a}
-D.~Goel,
+{\raggedright D.~Goel,
 \emph{Exact Lasserre Barriers and Seven-Hierarchy Separations for Binary Polytopes},
-preprint, December 2026, \url{https://doi.org/10.5281/zenodo.24717371}
+Hexagon (December 2026): \url{https://hexagonmath.org/2612.00144} --- Zenodo: \url{https://doi.org/10.5281/zenodo.24717371} --- Palomar Registry: \url{https://palomar-registry.org/entry?id=PALOMAR-2026-12-03-000086&version=1}\par}
 
 \bibitem{Goel2026P4aExpanded}
-D.~Goel,
+{\raggedright D.~Goel,
 \emph{Expanded Version of ``Exact Lasserre Barriers and Seven-Hierarchy Separations for Binary Polytopes''},
-preprint, December 2026, \url{https://doi.org/10.5281/zenodo.24717367}
+Hexagon (December 2026): \url{https://hexagonmath.org/2612.00145} --- Zenodo: \url{https://doi.org/10.5281/zenodo.24717367} --- Palomar Registry: \url{https://palomar-registry.org/entry?id=PALOMAR-2026-12-03-000086&version=1}\par}
 
 \bibitem{GKRS19}
 M.~G\"o\"os, P.~Kamath, R.~Robere, and D.~Sokolov,
@@ -258,6 +280,11 @@ N.~Linial and J.~Radhakrishnan,
 N.~Linial and A.~Shraibman,
 \emph{Lower bounds in communication complexity based on factorization norms},
 \emph{Random Struct.\ Algorithms} \textbf{34}(3) (2009), 368--394.
+
+\bibitem{MSS15}
+A.~W.~Marcus, D.~A.~Spielman, and N.~Srivastava,
+\emph{Interlacing families~I: Bipartite Ramanujan graphs of all degrees},
+\emph{Ann.\ of Math.} \textbf{182}(1) (2015), 307--325.
 
 \bibitem{MNT20}
 J.~Matou\v{s}ek, A.~Nikolov, and K.~Talwar,

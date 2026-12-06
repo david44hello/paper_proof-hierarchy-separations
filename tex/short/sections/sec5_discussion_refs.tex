@@ -1,23 +1,36 @@
 \section{Discussion}\label{sec:discussion}
 
-The four theorems proved in Sections~\ref{sec:geom-alg}--\ref{sec:eisenstein} sharpen the comparative geography between geometric cutting-plane systems, algebraic refutation systems, and bounded-width linear-equation resolution. Across the boundaries isolated here, several concrete questions stand out for future work.
+The four theorems proved in Sections~\ref{sec:geom-alg}--\ref{sec:eisenstein} sharpen the comparative geography between geometric cutting-plane systems, algebraic refutation systems, and bounded-width linear-equation resolution. The boundaries isolated by these proofs point directly to natural conjectures and open structural questions.
 
-First, Theorem~\ref{thm:eisenstein}(b) produces an exact $1$-versus-$2^{\Omega(L_{\mathrm{LP}}/d)}$ cliff between binary and $M$-bounded geometric provers on full-dimensional integer polytopes $P_{\mathrm{int}}(d, K)$, while Theorem~\ref{thm:eisenstein}(a) explains why Lebesgue-measure subadditivity cannot yield any lower bound above~$1$ on a $0$--$1$ polytope. Determining whether binary Cutting Planes or Stabbing Planes can be exponentially separated from their unary counterparts $\mathrm{CP}^*$ and $\mathrm{SP}^*$ on polynomial-size Boolean CNFs---bypassing the Lebesgue barrier entirely---remains an attractive open problem (cf.~\cite{HK06}). Second, Theorem~\ref{thm:hall-width}(a) lifts Atserias--Dalmau width $D$ to DAG-like semantic width $\Omega(\min(\operatorname{char}(\F)-1, \sqrt{D}))$ across every characteristic, while in characteristic~$0$ the quadratic $\sqrt{D}$ dependence arises from the $w^2$ block-capture budget of Hall replication. Tightening this bound to linear width $\Omega(D)$ for general (non-skew) real semantic $w\text{-}\mathrm{Res}(\mathrm{lin}_{\R})$, and establishing superpolynomial DAG-size lower bounds for unbounded-width $\mathrm{Res}(\mathrm{lin}_{\Q})$ on Boolean CNFs, are natural next milestones. Third, Theorem~\ref{thm:rescp-tseitin}(a) achieves width~$3$ in unary $\mathrm{Res}(\mathrm{CP}^*)$ (and width~$2$ with split-case elimination) on $\mathrm{Tseitin}_p$, leaving open whether plain $2\text{-}\mathrm{NF}\text{-}\mathrm{Res}(\mathrm{CP}^*)$ without split-case elimination already refutes $3$-regular expander $\mathrm{Tseitin}_2$ in polynomial size.
+\medskip
+\noindent\textbf{Conjecture~5.1 (Binary versus unary geometric separations on Boolean CNFs).}
+\emph{Unrestricted binary Cutting Planes ($\mathrm{CP}$) and binary Stabbing Planes ($\mathrm{SP}$) are exponentially stronger than their small-coefficient (unary) counterparts $\mathrm{CP}^*$ and $\mathrm{SP}^*$ on polynomial-size Boolean CNFs.}
+Theorem~\ref{thm:eisenstein}(b) already produces a literal $1$-versus-$2^{\Omega(L_{\mathrm{LP}}/d)}$ binary-versus-$M$-bounded cliff on full-dimensional integer polytopes $P_{\mathrm{int}}(d, K)$, whereas Theorem~\ref{thm:eisenstein}(a) proves that any Boolean separation must bypass Lebesgue-measure subadditivity entirely (cf.~\cite{HK06}).
 
+\medskip
+\noindent\textbf{Conjecture~5.2 (Linear characteristic-zero semantic width lifting).}
+\emph{For every fixed premise arity $r \ge 2$ and base width $w_0$, every $r$-premise DAG-like sound semantic $w\text{-}\mathrm{Res}(\mathrm{lin}_{\R})$ refutation of $F \circ G$ (for an $\R$-active-pair gadget $G$ and an unsatisfiable $w_0$-CNF $F$ admitting an Atserias--Dalmau $D$-extendable family) requires linear semantic width $w = \Omega(D)$, rather than $\Omega(\sqrt{D})$.}
+In Theorem~\ref{thm:hall-width}(a), the quadratic $\sqrt{D}$ dependence arises from the $w^2$ block-capture budget of Hall replication in characteristic~$0$; sharpening this to linear width $\Omega(D)$---and proving superpolynomial DAG-size lower bounds for unbounded-width $\mathrm{Res}(\mathrm{lin}_{\Q})$ on Boolean CNFs---would close the main remaining gap in real linear-equation proof complexity.
+
+\medskip
+\noindent\textbf{Open Problem~5.3 (Plain width-$2$ unary $\mathrm{Res}(\mathrm{CP}^*)$ on $\mathrm{Tseitin}_2$).}
+Theorem~\ref{thm:rescp-tseitin}(a) achieves width~$3$ in plain unary $\mathrm{Res}(\mathrm{CP}^*)$ and width~$2$ when augmented with split-case elimination ($\mathrm{CP}^* + \mathrm{SC}^*$) on directed $\mathrm{Tseitin}_p$ and undirected $3$-regular $\mathrm{Tseitin}_2$. Does plain $2\text{-}\mathrm{NF}\text{-}\mathrm{Res}(\mathrm{CP}^*)$ without split-case elimination already refute $3$-regular expander $\mathrm{Tseitin}_2$ in polynomial size, or is width~$3$ strictly required?
+
+\medskip
 The companion expanded edition~\cite{Goel2026P4bExpanded} reproduces Sections~\ref{sec:geom-alg}--\ref{sec:eisenstein} verbatim and extends these methods in two further self-contained directions: tree-like arbitrary-real semantic $w\text{-}\mathrm{Res}(\mathrm{lin}_{\R})$ size bounds, universal Boolean-gadget equivalence with essential hyperplane covers, linear variable-nondegenerate real width, disjunctive tree-like $w\text{-}\mathrm{Res}(\mathrm{CP})$ and $k$-sparse $\mathrm{Cross}_r$-$\mathrm{SP}$ trade-offs, and Fibonacci/binary-fiber strips; together with all-modulus $p \ge 2$ Complex Hermitian Sum-of-Squares ($\mathrm{HSOS}$) bounds on $\mathrm{Tseitin}_p$, linear Putinar and Full Schm\"udgen domination barriers, and unbounded-weight full-erasure proof space--download and DAG depth trade-offs.
 
 \section*{Acknowledgments}
 This work was done overwhelmingly by AI models, steered by the author in a continuous critical dialogue, variously with Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author takes full responsibility for the paper.
 
-{\small
+{\footnotesize
 \begin{thebibliography}{99}
-\setlength{\itemsep}{0pt}
+\setlength{\itemsep}{1pt}
 \setlength{\parskip}{0pt}
 
 \bibitem{Goel2026P4bExpanded}
-D.~Goel,
+{\raggedright D.~Goel,
 \emph{Expanded Version of ``Proof-Hierarchy Separations, Width Lifting, and Integer Coefficient Cliffs''},
-preprint, December 2026, \url{https://doi.org/10.5281/zenodo.24738487}
+Hexagon (December 2026): \url{https://hexagonmath.org/2612.00196} --- Zenodo: \url{https://doi.org/10.5281/zenodo.24738487} --- Palomar Registry: \url{https://palomar-registry.org/entry?id=PALOMAR-2026-12-03-000103&version=1}\par}
 
 \bibitem{AR01}
 M.~Alekhnovich and A.~A.~Razborov,
@@ -34,6 +47,11 @@ A.~Atserias and V.~Dalmau,
 P.~Beame, N.~Fleming, R.~Impagliazzo, A.~Kolokolova, D.~Pankratov, T.~Pitassi, and R.~Robere,
 \emph{Stabbing planes},
 Proc.\ 9th Innov.\ Theor.\ Comput.\ Sci.\ (ITCS 2018), LIPIcs \textbf{94}, pp.~10:1--10:20.
+
+\bibitem{BSW01}
+E.~Ben-Sasson and A.~Wigderson,
+\emph{Short proofs are narrow---resolution made simple},
+\emph{J.\ ACM} \textbf{48}(2) (2001), 149--169.
 
 \bibitem{BN26}
 A.~Bhardwaj and V.~Narayanan,
@@ -156,6 +174,11 @@ J.~Kraj\'i\v{c}ek,
 J.~Kraj\'i\v{c}ek,
 \emph{Proof Complexity},
 Encyclopedia of Mathematics and its Applications \textbf{170}, Cambridge University Press, Cambridge, 2019.
+
+\bibitem{MSS15}
+A.~W.~Marcus, D.~A.~Spielman, and N.~Srivastava,
+\emph{Interlacing families~I: Bipartite Ramanujan graphs of all degrees},
+\emph{Ann.\ of Math.} \textbf{182}(1) (2015), 307--325.
 
 \bibitem{McK81}
 B.~D.~McKay,

@@ -1,59 +1,85 @@
-\begin{figure}[t]
+\begin{figure}[tbp]
 \centering
-\resizebox{0.92\textwidth}{!}{%
+\resizebox{0.86\textwidth}{!}{%
 \begin{tikzpicture}[
   font=\footnotesize,
   panel/.style={draw=black!35, rounded corners=5pt, fill=white, inner sep=0pt},
   hdr/.style={font=\small\bfseries, anchor=west},
-  beforebox/.style={draw=opengrey, fill=opengreyfill, rounded corners=3pt, inner sep=5.5pt, align=left, font=\footnotesize},
-  afterbox/.style={draw=okgreen, fill=okgreenfill, rounded corners=3pt, inner sep=5.5pt, align=left, font=\footnotesize},
-  failpill/.style={draw=failred, fill=failredfill, rounded corners=2.5pt, inner sep=3pt, font=\scriptsize\bfseries, text=failred!85!black},
-  okpill/.style={draw=okgreen, fill=okgreenfill, rounded corners=2.5pt, inner sep=3pt, font=\scriptsize\bfseries, text=okgreen!85!black},
+  subhdr/.style={font=\scriptsize\bfseries, anchor=west},
+  priorok/.style={draw=okgreen!75, thick, fill=okgreenfill, rounded corners=2pt, align=center, font=\scriptsize, inner sep=3pt},
+  newok/.style={draw=newgreen, very thick, fill=newgreenfill, postaction={pattern=north east lines, pattern color=newgreen!25}, rounded corners=2pt, align=center, font=\scriptsize, inner sep=3pt},
+  openbox/.style={draw=opengrey, dashed, thick, fill=opengreyfill, rounded corners=2pt, align=center, font=\scriptsize, text=black!80, inner sep=3pt},
+  barrier/.style={draw=failred, very thick, double=white, double distance=0.7pt, fill=failredfill, rounded corners=2.5pt, align=center, font=\scriptsize\bfseries, text=failred!55!black, inner sep=3.5pt},
   arr/.style={-{Stealth[length=2.8mm]}, very thick, accentblue}
 ]
 
-\draw[panel] (0.0, 7.3) rectangle (19.6, 14.3);
-\node[hdr] at (0.40, 13.80) {(a) Real Linear Resolution, Disjunctive CP \& Binary Fibers (Section~\ref{sec:exp-proof}: Thms.~\ref{thm:treelike-real}, \ref{thm:sx25-sx26}, \ref{thm:disj-wrescp}, \ref{thm:bisub-fib-bin})};
+\node[priorok, minimum height=0.44cm, inner xsep=8pt] at (2.8, 16.55) {\textbf{Proved (prior)}};
+\node[openbox, minimum height=0.44cm, inner xsep=8pt] at (7.5, 16.55) {\textbf{Open / limited} (\textbf{?})};
+\node[newok, minimum height=0.44cm, inner xsep=8pt] at (12.2, 16.55) {\textbf{NEW (this paper)}};
+\node[barrier, minimum height=0.44cm, inner xsep=8pt] at (16.9, 16.55) {\textbf{Lower-bound barrier}};
 
-\node[anchor=west, font=\footnotesize\bfseries, text=black!75] at (0.40, 13.12) {BEFORE (Prior work~\cite{Kra98,HK06,Koj07,PT21,YY24,SX25,dREGR26}):};
-\node[beforebox, text width=8.55cm, anchor=north west] at (0.40, 12.82) {
-  \textbf{Tree-like \& real linear width:} $f_{\mathrm{ess}}(n)$ applied only to wide linear tautologies~\cite{PT21,YY24,SX25}; semantic tree-like bounds capped the total line pool~\cite{dREGR26}; exact gadget equivalence open.\\[4pt]
-  \textbf{Disjunctive cuts \& fibers:} $W_p(c)$ disjunctive $w\text{-}\mathrm{Res}(\mathrm{CP})$ trade-offs, $k$-sparse $\mathrm{Cross}_r$-$\mathrm{SP}$ lower bounds, and binary-fiber barriers unquantified.
-};
+\draw[panel] (0.0, 8.10) rectangle (19.6, 16.05);
+\node[hdr] at (0.35, 15.60) {(a) Real Linear Resolution, Disjunctive CP \& Binary Fibers (Section~\ref{sec:exp-proof}: Thms.~\ref{thm:treelike-real}, \ref{thm:sx25-sx26}, \ref{thm:disj-wrescp}, \ref{thm:bisub-fib-bin})};
 
-\draw[arr] (9.35, 10.65) -- (10.15, 10.65);
+\node[subhdr, text=black!75] at (0.35, 14.98) {BEFORE (Prior work~\cite{Kra98,HK06,Koj07,PT21,YY24,SX25,dREGR26})};
 
-\node[anchor=west, font=\footnotesize\bfseries, text=okgreen!80!black] at (10.45, 13.12) {AFTER (Thms.~\ref{thm:treelike-real}, \ref{thm:sx25-sx26}, \ref{thm:disj-wrescp}, \ref{thm:bisub-fib-bin}):};
-\node[afterbox, text width=8.55cm, anchor=north west] at (10.45, 12.82) {
-  \textbf{Zero line-pool cap \& exact equivalence:} $2^{\Omega(D^{2/3}/(w\log^{2/3}D))}$ on $3$-bit CNF $F\circ\mathrm{MAJ}_3$ \& $2^{\Omega(D/w)}$ on $F\circ G_A^{\mathrm{bal}}$ ($\forall |\F|>D-3w_0$); universal $w\cdot s_G(w)\ge n$ \& linear $\Omega(D/r)$ nondegenerate real DAG width via~\cite{SX26}.\\[4pt]
-  \textbf{Disjunctive trade-offs \& fibers:} $S\cdot w^t \ge \exp(2\min(p,1-p)^2c^2/n)$, $(n+1)$-leaf sharpness, $2^{\lfloor(N-1)/(2rk)\rfloor+1}$ $k$-sparse $\mathrm{Cross}_r$-$\mathrm{SP}$, bisubmodular TDI dual, $P_{\mathrm{Fib}}(k)$, \& $P_{\mathrm{bin}}(d,L)$ barrier.
-};
+\node[font=\scriptsize\bfseries, anchor=east, align=right] at (2.05, 13.80) {Tree-like\\[-1pt]$w$-$\mathrm{Res}(\mathrm{lin}_{\R})$};
+\node[priorok, text width=2.82cm, align=center, minimum height=1.22cm, anchor=west] at (2.15, 13.80) {\textbf{Proved}~\cite{PT21,SX25,dREGR26}\\wide linear /\\capped line pool};
+\node[openbox, text width=3.42cm, align=center, minimum height=1.22cm, anchor=east] at (8.95, 13.80) {$3$-bit CNF, \textbf{0} pool cap\\\& exact $f_{\mathrm{ess}}(n)$ equiv.: \textbf{?}};
 
-\node[failpill] at (5.15, 8.02) {Tree-like $w\text{-}\mathrm{Res}(\mathrm{lin}_{\R})$: $2^{\Omega(D^{2/3}/(w\log^{2/3}D))}$ (no line-pool cap)};
-\node[okpill] at (14.70, 8.02) {Exact $w\cdot s_G(w)\ge n$ equivalence + bisubmodular TDI dual};
+\node[font=\scriptsize\bfseries, anchor=east, align=right] at (2.05, 12.28) {Nondegen.\\[-1pt]DAG $\mathrm{lin}_{\R}$};
+\node[openbox, text width=6.58cm, align=center, minimum height=0.84cm, anchor=west] at (2.15, 12.28) {Linear $\Omega(D/r)$ real semantic DAG width: \textbf{?} (only $\Omega(\sqrt{D})$)};
 
-\draw[panel] (0.0, 0.0) rectangle (19.6, 6.8);
-\node[hdr] at (0.40, 6.30) {(b) All-Modulus HSOS, Domination \& Unbounded-Weight Space (Section~\ref{sec:exp-hsos-space}: Thms.~\ref{thm:allp-hsos}--\ref{thm:unbounded-space})};
+\node[font=\scriptsize\bfseries, anchor=east, align=right] at (2.05, 10.80) {Disj.\ $\mathrm{CP}$\\[-1pt]\& fibers};
+\node[openbox, text width=6.58cm, align=center, minimum height=1.18cm, anchor=west] at (2.15, 10.80) {$W_p(c)$ $w$-$\mathrm{Res}(\mathrm{CP})$ trade-offs, $k$-sparse $\mathrm{Cross}_r$-$\mathrm{SP}$,\\[2pt]bisubmod.\ TDI dual, \& binary-fiber strips: \textbf{?}};
 
-\node[anchor=west, font=\footnotesize\bfseries, text=black!75] at (0.40, 5.62) {BEFORE (Prior work~\cite{Gri01,Sch08,GPT15,dRNV16,MNT20,Goel2026P3}):};
-\node[beforebox, text width=8.55cm, anchor=north west] at (0.40, 5.32) {
-  \textbf{HSOS \& domination:} SoS Tseitin lower bounds focused on mod-$2$~\cite{Gri01,Sch08}; bounded-degree Putinar \& Full Schm\"udgen $\mathrm{HSOS}/\mathrm{SoS}$ domination barriers open.\\[4pt]
-  \textbf{Unbounded-weight space:} Unbounded-weight $\mathrm{CP}$ has space~$5$~\cite{GPT15}; prior hybrid space--download bound~\cite{Goel2026P3} capped $q \le Q$ with $(\log K)^2$ loss.
-};
+\draw[arr] (9.20, 12.28) -- (10.10, 12.28);
 
-\draw[arr] (9.35, 3.20) -- (10.15, 3.20);
+\node[subhdr, text=okgreen!80!black] at (10.35, 14.98) {AFTER (Thms.~\ref{thm:treelike-real}, \ref{thm:sx25-sx26}, \ref{thm:disj-wrescp}, \ref{thm:bisub-fib-bin})};
+\node[priorok, text width=2.10cm, align=center, minimum height=1.22cm, anchor=west] at (10.35, 13.80) {\textbf{Proved}\\wide linear /\\capped pool};
+\node[newok, text width=6.28cm, align=center, minimum height=1.22cm, anchor=east] at (19.25, 13.80) {\textbf{NEW} ($0$ pool cap): $2^{\Omega(D^{2/3}/(w\log^{2/3}D))}$ on $F{\circ}\mathrm{MAJ}_3$\\[1.5pt]$2^{\Omega(D/w)}$ on $F{\circ}G_A^{\mathrm{bal}}$\\exact $w{\cdot}s_G(w){\ge}n \Leftrightarrow f_{\mathrm{ess}}(n)$};
 
-\node[anchor=west, font=\footnotesize\bfseries, text=okgreen!80!black] at (10.45, 5.62) {AFTER (Thms.~\ref{thm:allp-hsos}--\ref{thm:unbounded-space}):};
-\node[afterbox, text width=8.55cm, anchor=north west] at (10.45, 5.32) {
-  \textbf{All-modulus HSOS \& domination:} Linear $\frac{\eta}{9}m$ Complex $\mathrm{HSOS}$/real $\mathrm{SoS}$ on $\mathrm{Tseitin}_p$ ($\forall p\ge 2$, prime \& composite) vs.\ deg-$1$ $\mathrm{PC}/\F_q$; linear Putinar/Schm\"udgen bounds on $\mathrm{Min}\text{-}r\mathrm{RainDS}$ \& $\mathrm{Min}\text{-}\mathrm{IndItDS}$.\\[4pt]
-  \textbf{Unbounded-weight space ($W=\infty$):} Deterministic $\gamma_2^{\C}$ staircase space--download ($\forall q_v\ge 2$), $T{=}\infty$ mixed-char.\ DAG-$\mathrm{SP}$ depth, Warren--Ben-Or $\mathrm{Poly}\text{-}\mathrm{SP}_s$ routing, \& sparse-PTF Lindsey space.
-};
+\node[newok, text width=8.68cm, align=center, minimum height=0.84cm, anchor=west] at (10.35, 12.28) {\textbf{NEW} linear $\Omega(D/r)$ DAG width for variable-nondegenerate $w$-$\mathrm{Res}(\mathrm{lin}_{\R})$ via~\cite{SX26}};
 
-\node[failpill] at (5.05, 0.72) {All-modulus $p\ge 2$ HSOS/SoS: linear $\frac{\eta}{9}m$ degree};
-\node[failpill] at (14.40, 0.72) {$W=\infty$ full-erasure space--download \& DAG-$\mathrm{SP}$ depth};
+\node[newok, text width=8.68cm, align=center, minimum height=1.18cm, anchor=west] at (10.35, 10.80) {\textbf{NEW:} $S{\cdot}w^t{\ge}\exp(2\min(p,1{-}p)^2 c^2/n)$, $(n{+}1)$-leaf sharpness,\\[3pt]$2^{\lfloor(N-1)/(2rk)\rfloor+1}$ $\mathrm{Cross}_r$-$\mathrm{SP}$, bisubmod.\ TDI dual, $P_{\mathrm{Fib}}(k)$, $P_{\mathrm{bin}}(d,L)$};
+
+\node[barrier, text width=8.90cm, align=center, minimum height=0.56cm, anchor=west] at (0.35, 8.92) {Tree-like $w$-$\mathrm{Res}(\mathrm{lin}_{\R})$: $2^{\Omega(D^{2/3}/(w\log^{2/3}D))}$ ($0$ pool cap)};
+\node[newok, text width=8.90cm, align=center, minimum height=0.56cm, anchor=east] at (19.25, 8.92) {\textbf{NEW:} Exact $w{\cdot}s_G(w){\ge}n$ equiv.\ + linear $\Omega(D/r)$ DAG width};
+
+\draw[panel] (0.0, 0.0) rectangle (19.6, 7.65);
+\node[hdr] at (0.35, 7.20) {(b) All-Modulus HSOS, Domination \& Unbounded-Weight Proof Space (Section~\ref{sec:exp-hsos-space}: Thms.~\ref{thm:allp-hsos}--\ref{thm:unbounded-space})};
+
+\node[subhdr, text=black!75] at (0.35, 6.58) {BEFORE (Prior work~\cite{Gri01,Sch08,GPT15,dRNV16,MNT20,Goel2026P3})};
+\node[font=\scriptsize\bfseries, anchor=west] at (0.35, 6.06) {1.\ $\mathrm{HSOS}/\mathrm{SoS}$ on $\mathrm{Tseitin}_p$ \& bounded-deg domination:};
+\node[priorok, text width=1.40cm, align=center, minimum height=1.10cm, anchor=west] at (0.35, 5.20) {$p{=}2$\\\textbf{Proved}\\\scriptsize\cite{Gri01,Sch08}};
+\node[openbox, text width=1.12cm, align=center, minimum height=1.10cm, anchor=west] at (1.98, 5.20) {$p{=}3$\\\textbf{?}};
+\node[openbox, text width=1.12cm, align=center, minimum height=1.10cm, anchor=west] at (3.33, 5.20) {$p{=}4$\\\textbf{?}};
+\node[openbox, text width=1.28cm, align=center, minimum height=1.10cm, anchor=west] at (4.68, 5.20) {all $p{\ge}5$\\\textbf{?}};
+\node[openbox, text width=2.45cm, align=center, minimum height=1.10cm, anchor=east] at (8.95, 5.20) {$\mathrm{Min}\text{-}r\mathrm{RainDS}$\\$\mathrm{Min}\text{-}\mathrm{IndItDS}$\\\textbf{?}};
+
+\node[font=\scriptsize\bfseries, anchor=west] at (0.35, 4.18) {2.\ Proof space--download by coefficient weight $W$:};
+\node[priorok, text width=3.82cm, align=center, minimum height=1.28cm, anchor=west] at (0.35, 3.12) {\textbf{Proved} ($q \le Q$)~\cite{Goel2026P3}\\hybrid space--download\\with $(\log K)^2$ loss};
+\node[openbox, text width=4.22cm, align=center, minimum height=1.28cm, anchor=east] at (8.95, 3.12) {Unbounded weight $W = \infty$:\\$\mathrm{CP}$ has space $5$~\cite{GPT15};\\space--download / $\mathrm{Poly}$-$\mathrm{SP}_s$ \textbf{?}};
+
+\draw[arr] (9.20, 4.15) -- (10.10, 4.15);
+
+\node[subhdr, text=okgreen!80!black] at (10.35, 6.58) {AFTER (Thms.~\ref{thm:allp-hsos}--\ref{thm:unbounded-space})};
+\node[font=\scriptsize\bfseries, anchor=west] at (10.35, 6.06) {1.\ All $p{\ge}2$ linear $\frac{\eta}{9}m$ $\mathrm{HSOS}/\mathrm{SoS}$ \& Putinar/Schm\"udgen:};
+\node[priorok, text width=1.42cm, align=center, minimum height=1.10cm, anchor=west] at (10.35, 5.20) {$p{=}2$\\\textbf{Proved}\\\scriptsize\cite{Gri01,Sch08}};
+\node[newok, text width=1.18cm, align=center, minimum height=1.10cm, anchor=west] at (12.00, 5.20) {$p{=}3$\\\textbf{NEW}};
+\node[newok, text width=1.18cm, align=center, minimum height=1.10cm, anchor=west] at (13.41, 5.20) {$p{=}4$\\\textbf{NEW}};
+\node[newok, text width=1.35cm, align=center, minimum height=1.10cm, anchor=west] at (14.82, 5.20) {all $p{\ge}5$\\\textbf{NEW}};
+\node[newok, text width=2.55cm, align=center, minimum height=1.10cm, anchor=east] at (19.25, 5.20) {$\mathrm{Min}\text{-}r\mathrm{RainDS}$\\$\mathrm{Min}\text{-}\mathrm{IndItDS}$\\\textbf{NEW} (lin.\ deg)};
+
+\node[font=\scriptsize\bfseries, anchor=west] at (10.35, 4.18) {2.\ Unbounded-weight ($W = \infty$) space \& DAG-$\mathrm{SP}$ depth:};
+\node[priorok, text width=2.45cm, align=center, minimum height=1.28cm, anchor=west] at (10.35, 3.12) {\textbf{Proved} ($q \le Q$)\\bounded-weight\\space--download};
+\node[newok, text width=5.92cm, align=center, minimum height=1.28cm, anchor=east] at (19.25, 3.12) {\textbf{NEW} ($W{=}\infty$): $\gamma_2^{\C}$ staircase ($\forall q_v{\ge}2$),\\[1.5pt]$T{=}\infty$ mixed-char.\ DAG-$\mathrm{SP}$ depth,\\[1.5pt]Warren--Ben-Or $\mathrm{Poly}$-$\mathrm{SP}_s$ \& sparse-PTF space};
+
+\node[barrier, text width=8.90cm, align=center, minimum height=0.66cm, anchor=west] at (0.35, 0.96) {All-modulus $p \ge 2$ Complex $\mathrm{HSOS}$\\and real $\mathrm{SoS}$: linear $\frac{\eta}{9}m$ degree};
+\node[barrier, text width=8.90cm, align=center, minimum height=0.66cm, anchor=east] at (19.25, 0.96) {$W = \infty$ full-erasure space--download,\\DAG-$\mathrm{SP}$ depth \& sparse-PTF space};
 
 \end{tikzpicture}%
 }
-\caption{Before-and-after overview of the two self-contained extension clusters unique to this expanded edition (Sections~\ref{sec:exp-proof} and~\ref{sec:exp-hsos-space}), using the same horizontal Before$\to$After layout convention as Figure~\ref{fig:before-after} (reproduced from~\cite{Goel2026P4bFocused}).}
+\caption{Before-and-after overview of the two self-contained extension clusters unique to this expanded edition (Sections~\ref{sec:exp-proof} and~\ref{sec:exp-hsos-space}), using the same Before$\to$After layout as Figure~\ref{fig:before-after}: light green boxes denote prior results, dashed grey boxes (\textbf{?}) denote open regimes, darker hatched green boxes (\textbf{NEW}) denote our new theorems, and double-bordered rose boxes denote lower-bound barriers ($\mathrm{TDI}$: totally dual integral; $\mathrm{Min}\text{-}r\mathrm{RainDS}$ / $\mathrm{Min}\text{-}\mathrm{IndItDS}$: Minimum $r$-Rainbow / Independent Italian Dominating Set; $\mathrm{Poly}\text{-}\mathrm{SP}_s$: degree-$s$ polynomial Stabbing Planes; $\mathrm{PTF}$: polynomial threshold function).}
 \label{fig:exp-extensions}
 \end{figure}

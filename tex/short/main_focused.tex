@@ -70,20 +70,38 @@
 \newcommand{\rank}{\operatorname{rank}}
 \newcommand{\figonecaption}{\textbf{Before-and-after overview across three panels covering our four main result clusters.}}
 
-\title{\Large\bfseries Proof-Hierarchy Separations, Width Lifting, and Integer Coefficient Cliffs}
+\title{\vspace{-34pt}\Large\bfseries Proof-Hierarchy Separations, Width Lifting, and Integer Coefficient Cliffs}
 \author{Dave Goel}
-\date{\small First version: December 2, 2026. This version (2.07): December 5, 2026.}
+\date{}
 
+\usepackage{xurl}
+\urlstyle{same}
 \begin{document}
 \maketitle
+\thispagestyle{empty}
+\enlargethispage{26pt}
+\vspace{-26pt}
+\begin{center}
+\small \href{https://doi.org/10.5281/zenodo.24738490}{First version: December 2, 2026.}\footnotemark[1]\quad This version: December 20, 2026.
+\end{center}
+\vspace{-8pt}
 
 \begin{abstract}
-Comparing geometric cutting-plane and branch-and-cut proof systems against algebraic and linear-equation proof systems is a central theme of propositional proof complexity and discrete optimization. We resolve four structural boundaries across these hierarchies.\footnote{Expanded version, with further results \cite{Goel2026P4bExpanded}: \url{https://hexagonmath.org/2612.00196}}
+Comparing geometric cutting-plane and branch-and-cut proof systems against algebraic and linear-equation proof systems is a central theme of propositional proof complexity and discrete optimization. We resolve four structural boundaries across these hierarchies.\footnotemark[2]
 
 First, refining Hirsch and Kojevnikov's width-$4$ unary (small-coefficient) refutation of undirected mod-$2$ Tseitin formulas, we construct explicit $O_p(n^2)$-line unary refutations of directed mod-$p$ Tseitin formulas for every integer modulus $p \ge 2$ in width-$3$ Resolution over Cutting Planes (and width-$2$ with split-case elimination). We also give polynomial-size compilers from integer Resolution over linear equations with no variable-coefficient growth, and from binary-encoded Split Cuts, Cross Cuts, and $k$-Simplicial Cuts with zero multiplier-magnitude blowup into bounded-width Resolution over Cutting Planes. Second, upgrading the logarithmic-degree lifted flow separation of G\"o\"os, Kamath, Robere, and Sokolov and Garg et al., we give a self-contained degree-$6$ residual-cut width proof and explicit \emph{polynomial monomial-size} twin-free Nullstellensatz ($\mathrm{NS}/\F$) and Polynomial Calculus with Resolution ($\mathrm{PCR}/\F$) refutations over \emph{every} field $\F$. Combined with the functional pigeonhole principle, this establishes bidirectional exponential/superpolynomial incomparability against semantic Cutting Planes, Split Cuts, and unary Stabbing Planes.
 
-Third, we prove a universal width-lifting theorem for arbitrary-size DAG-like semantic Resolution over linear equations working uniformly across every field characteristic (including characteristic zero, where Polynomial Calculus degree reductions do not apply), yielding explicit Boolean CNF separations from unary Cutting Planes, algebraic systems, and distinct prime moduli. Fourth, we isolate an exact Boolean Lebesgue-measure barrier on positive-dimensional $0$--$1$ polytopes and construct explicit full-dimensional integer-coefficient Eisenstein polytopes in every fixed dimension $d \ge 2$ that admit $1$-round binary-encoded refutations yet force exponentially many bounded-coefficient steps (for fixed $k$ in the large-length separation regime) even in real-semantic Resolution over Sum-of-Squares and $k$-branch Cross Cuts, alongside tight logarithmic Stabbing Planes depth versus polynomial Chv\'atal--Gomory and Split Cut rank. These results are verified in Lean.\footnote{The formal statements of Theorems~2.1 and~2.2, Lemma~3.1, and Theorems~3.2 and~4.1 are proved in Lean~4 for inputs satisfying the stated hypotheses, from Lean's three standard axioms and, for the bidirectional separation corollary of Theorem~2.2(c), the published lifting, simulation, and boundary-expander lower-bound theorems~\cite{AR01,FGI+21,GGKS18,IPS99,MN15}, checked with lake comparator using nanoda 0.4.32, and registered on Palomar at \url{https://palomar-registry.org/entry?id=PALOMAR-2026-12-03-000103&version=1} with Lean source at \url{https://github.com/david44hello/paper_proof-hierarchy-separations/tree/v2.01/lean}}
+Third, we prove a universal width-lifting theorem for arbitrary-size DAG-like semantic Resolution over linear equations working uniformly across every field characteristic (including characteristic zero, where Polynomial Calculus degree reductions do not apply), yielding explicit Boolean CNF separations from unary Cutting Planes, algebraic systems, and distinct prime moduli. Fourth, we isolate an exact Boolean Lebesgue-measure barrier on positive-dimensional $0$--$1$ polytopes and construct explicit full-dimensional integer-coefficient Eisenstein polytopes in every fixed dimension $d \ge 2$ that admit $1$-round binary-encoded refutations yet force exponentially many bounded-coefficient steps (for fixed $k$ in the large-length separation regime) even in real-semantic Resolution over Sum-of-Squares and $k$-branch Cross Cuts, alongside tight logarithmic Stabbing Planes depth versus polynomial Chv\'atal--Gomory and Split Cut rank. These results are verified in Lean.\footnotemark[3]
 \end{abstract}
+\footnotetext[1]{\raggedright Public chronology (all times UTC; \href{https://github.com/david44hello/paper_proof-hierarchy-separations/tree/main/timestamps}{timestamp proofs} on GitHub):
+\begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt]\raggedright
+\item \textbf{2026-12-02, 07:17 UTC} --- v1.01 / first public release (Zenodo / DataCite DOI): Registered \href{https://doi.org/10.5281/zenodo.24738490}{doi:10.5281/zenodo.24738490} (latest at \href{https://doi.org/10.5281/zenodo.24738489}{doi:10.5281/zenodo.24738489}).
+\item \textbf{2026-12-06, 00:38 UTC} --- v2.07 (Zenodo \href{https://doi.org/10.5281/zenodo.24880681}{doi:10.5281/zenodo.24880681}; Lean~4 formalization at GitHub tag \texttt{v2.01}).
+\item \textbf{2026-12-20, 18:06 UTC} --- v3 (this version; Zenodo draft reserved; Lean wording standardized, mathematics and Lean source unchanged): Zenodo \href{https://doi.org/10.5281/zenodo.25459314}{doi:10.5281/zenodo.25459314} and GitHub \url{https://github.com/david44hello/paper_proof-hierarchy-separations/tree/v3}
+\end{itemize}}
+\footnotetext[2]{\raggedright Expanded version, with further results \cite{Goel2026P4bExpanded}: \url{https://hexagonmath.org/2612.00196}}
+\footnotetext[3]{\raggedright These results are verified in Lean 4 given the stated hypotheses described next, checked with lake comparator using nanoda 0.4.32, and registered on Palomar at \url{https://palomar-registry.org/entry?id=PALOMAR-2026-12-03-000103&version=1} (21 selected unconditional statements on tag \texttt{v2.01}). Lean source: \url{https://github.com/david44hello/paper_proof-hierarchy-separations/tree/v2.01/lean} Details: Of 30 compared declarations on tag \texttt{v2.01}, 29 are unconditional from Lean's three standard axioms with zero custom axioms; the bidirectional separation corollary of Theorem~2.2(c) takes published lifting, simulation, and boundary-expander lower bounds~\cite{AR01,FGI+21,GGKS18,IPS99,MN15} as explicit hypotheses, and expander existence is cited.}
+\setcounter{footnote}{3}
 
 \input{figures/fig1_before_after_summary}
 

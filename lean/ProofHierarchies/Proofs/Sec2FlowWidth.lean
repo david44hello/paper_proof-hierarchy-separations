@@ -1,10 +1,15 @@
 -- Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
-import ProofHierarchies.Defs.AlgebraicFlow
-import Mathlib.Logic.Relation
-import Mathlib.Data.Real.Archimedean
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.Push
+module
+
+public import ProofHierarchies.Defs.AlgebraicFlow
+public import Mathlib.Logic.Relation
+public import Mathlib.Data.Real.Archimedean
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Ring
+public import Mathlib.Tactic.Push
+
+set_option backward.proofsInPublic true
+@[expose] public section
 
 /-!
 # Section 2.2(a) & General Residual-Cut Atserias--Dalmau Width

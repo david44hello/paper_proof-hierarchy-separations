@@ -1,8 +1,13 @@
 -- Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
-import ProofHierarchies.Proofs.Sec4Geometry
-import ProofHierarchies.Proofs.Sec4Cover
-import ProofHierarchies.Proofs.Sec4Rank
-import ProofHierarchies.Proofs.Sec4Closures
+module
+
+public import ProofHierarchies.Proofs.Sec4Geometry
+public import ProofHierarchies.Proofs.Sec4Cover
+public import ProofHierarchies.Proofs.Sec4Rank
+public import ProofHierarchies.Proofs.Sec4Closures
+
+set_option backward.proofsInPublic true
+@[expose] public section
 
 namespace ProofHierarchies.Proofs
 

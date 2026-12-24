@@ -1,6 +1,11 @@
 -- Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
-import ProofHierarchies.Proofs.Sec2TseitinLowerCommon
-import Mathlib.Tactic
+module
+
+public import ProofHierarchies.Proofs.Sec2TseitinLowerCommon
+public import Mathlib.Tactic
+
+set_option backward.proofsInPublic true
+@[expose] public section
 
 /-!
 # Universal `PCR/F` Linear Degree Lower Bound on Undirected `3`-Regular Expander `Tseitin_2`

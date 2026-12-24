@@ -1,0 +1,217 @@
+version: v0.4
+project:
+  name: Proof-Hierarchy Separations, Width Lifting, and Integer Coefficient Cliffs
+  description: >-
+    This formalization proves in Lean 4 from Lean's three standard axioms alone (propext,
+    Classical.choice, Quot.sound) with zero custom axioms and zero sorry anywhere in the proof
+    library all 30 declarations of Theorems 2.1-2.2, Lemma 3.1, Theorem 3.2, and Theorem 4.1 of
+    the Focused paper (29/30 proved unconditionally with zero external hypotheses, and all 21
+    headline declarations in RegistryChallenge.lean proved unconditionally): (1) constant-width
+    unary 3-NF-Res(CP*) and 2-NF-Res(CP* + SC*) refutations of Tseitin formulas with unconditional
+    exponential size separations against Resolution and PCR (over Q and every odd prime field F_q)
+    and linear degree separation against SoS, plus zero-blowup compilers from w-Res(lin_Z),
+    Simp_k/SC, and Cross; (2) fixed-degree-6 linear Resolution width of Flow_0 via an
+    Atserias-Dalmau extendable family proved from scratch, universal polynomial monomial-size
+    all-field PCR/F, NSR/F, NS/F, and zero-square SoS refutations of Flow_0 o IND_m, semantic CP
+    subsumption, and O_{Delta_V}(n) unary CP*/SP* refutations of G-FPHP (O(n Delta_V^2) CP* lines
+    and O(n 2^{Delta_V}) SP* size); (3) field sumset growth,
+    Hall-disjoint private-chain anti-concentration, active-pair gadgets, universal DAG semantic
+    width lifting for w-Res(lin_F) over every field F, and all three Boolean CNF separations
+    (Phi_wphp, Phi_{flow,3}, and cross-characteristic Phi_p); and (4) the exact Boolean
+    Lebesgue-measure barrier for 0-1 polytopes and full-dimensional exact integer-coefficient
+    Eisenstein polytopes P_int(d, K) exhibiting a 1-round binary vs. 2^{Omega(L_LP / d)}
+    M-bounded cliff across SP, CG, SC, GMI, MIR, Res(SoS), and Cross_k, with matching Dirichlet
+    M-bounded upper bounds for SP, CG, SC, GMI, and MIR.
+  authors:
+  - Dave Goel
+  license: Apache-2.0
+  responsible_maintainers:
+  - Dave Goel
+classification:
+  arxiv:
+  - cs.CC
+  - math.LO
+  - math.OC
+  - math.CO
+  msc2020:
+  - 03F20
+  - 68Q17
+  - 90C10
+  - 90C57
+sources:
+- title: Proof-Hierarchy Separations, Width Lifting, and Integer Coefficient Cliffs
+  authors:
+  - Dave Goel
+  id: 10.5281/zenodo.24738489
+  type: paper
+  location: https://doi.org/10.5281/zenodo.24738489
+  relationship: formalizes
+- title: 'Expanded Version of "Proof-Hierarchy Separations, Width Lifting, and Integer Coefficient Cliffs"'
+  authors:
+  - Dave Goel
+  id: 10.5281/zenodo.24738487
+  type: paper
+  location: https://doi.org/10.5281/zenodo.24738487
+  relationship: background
+status:
+  scope: >-
+    Formalizes all 30 declarations of Theorems 2.1-2.2, Lemma 3.1, Theorem 3.2, and Theorem 4.1
+    of the Focused paper (10.5281/zenodo.24738489, 17 pp.) in Lean 4.35.0 with zero custom axioms
+    and zero sorry anywhere in the proof library (standard axioms propext, Classical.choice,
+    Quot.sound alone). The self-contained Mathlib-only Palomar challenge (RegistryChallenge.lean)
+    compares 21 unconditional headline declarations covering every part of Theorem 2.1(a),
+    Theorem 2.2(a)-(c), Lemma 3.1(a)-(b), Theorem 3.2(a)-(b), and Theorem 4.1(a)-(b) with zero
+    external hypotheses. The remaining 9 declarations in ProofHierarchies.Paper.Statements
+    (Theorem 2.1(b) compilers, digraph degree realization, undirected Tseitin_2 details, exact
+    2-inference resolution gadget, residual cut identity, semantic CP subsumption, and the single
+    conditional downstream separation corollary thm_2_2c_bidirectional_incomparability taking
+    explicit source-form hypotheses for [GGKS18], [FGI+21], and [MN15, AR01, IPS99]) are all
+    proved in the library and verified by the 30-target companion comparator under comparator/.
+    Note on parameters: expander bounds quantify over any graph satisfying the stated expansion
+    and degree hypotheses (existence of infinite expander graph families is cited in rows L02-L05
+    of lean/CLAIM_MAP.tsv). Explicitly NOT formalized in Lean: the further extensions appearing
+    only in the background Expanded companion (10.5281/zenodo.24738487, 31 pp.).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    tool_setup: AI agents wrote Lean and carried out machine checks under the author's direction.
+fidelity:
+  divergences: >-
+    None on any of the 21 unconditional headline declarations in RegistryChallenge.lean. As noted
+    in lean/WHAT_TO_READ.md and lean/CLAIM_MAP.tsv, expander bounds quantify explicitly over graphs
+    satisfying the stated degree and expansion hypotheses rather than constructing explicit
+    expander families in Lean, and the single downstream corollary thm_2_2c_bidirectional_incomparability
+    (kept in ProofHierarchies.Paper.Statements and the 30-target companion comparator/) takes
+    explicit source-form hypotheses for [GGKS18], [FGI+21], and [MN15, AR01, IPS99]. Additional
+    sections appearing only in the background Expanded companion (10.5281/zenodo.24738487) are not
+    formalized.
+review:
+  status: agent-reviewed
+  reviewers:
+  - Google Gemini
+  notes: >-
+    The independent verifier matched all 21 compared declarations (Theorem 2.1(a), Theorem 2.2(a)-(c),
+    Lemma 3.1(a)-(b), Theorem 3.2(a)-(b), and Theorem 4.1(a)-(b)) against the posted Focused paper
+    (10.5281/zenodo.24738489), verified the minimal module-mode packaging diff relative to tag v2.00
+    (Lean 4.35.0 module headers, pure-term RegistryDefs/RegistryChallenge consolidation, and
+    Option (a) pure Apache-2.0 source snapshot), cold-built the Lean 4.35.0 module-mode project,
+    ran the 30/30 axiom and source-policy audit (scripts/check.sh and scripts/check.sh --test),
+    ran the 21-target Palomar registry comparator (standard, external nanoda 0.4.32, 6-kernel
+    paranoid, and negative changed-statement control on lem_3_1a_sumset_growth). The whole-library
+    leanchecker ProofHierarchies replay and the 30-target companion comparator under comparator/
+    (6-kernel paranoid and external nanoda 0.4.32) ran during packaging on the byte-identical Lean
+    tree; the verifier checked their input hashes and log records.
+alignment:
+  namespace: ProofHierarchies.Paper
+  statements:
+  - source: Theorem 2.1(a) directed Tseitin_p in 3-NF-Res(CP*) (Section 2.1)
+    lean: ProofHierarchies.Paper.thm_2_1a_directed_rescp3
+    module: RegistryChallenge
+    status: proved
+    note: Explicit two-stage O(p n^2 + p 2^p n)-line unary 3-NF-Res(CP*) refutation of directed Tseitin_p with 0 DIV for p in {2, 3}.
+  - source: Theorem 2.1(a) directed Tseitin_p in 2-NF-Res(CP* + SC*) (Section 2.1)
+    lean: ProofHierarchies.Paper.thm_2_1a_directed_rescp2_sc
+    module: RegistryChallenge
+    status: proved
+    note: Width-2 two-stage unary refutation audited over complete trace including split-case branch sub-derivations.
+  - source: Theorem 2.1(a) unconditional exponential separation on 3-regular expander Tseitin_2 (Section 2.1)
+    lean: ProofHierarchies.Paper.thm_2_1a_exp_separation
+    module: RegistryChallenge
+    status: proved
+    note: Unconditional O(n^2) unary 3-NF-Res(CP*) and 2-NF-Res(CP*+SC*) vs. 2^{Omega(n)} Resolution, PCR/Q, PCR/F_q (odd prime q), and Omega(n)-degree SoS.
+  - source: Section 2.2 unsatisfiability of Flow_0(G, s) (Section 2.2)
+    lean: ProofHierarchies.Paper.thm_2_2_flow_unsat
+    module: RegistryChallenge
+    status: proved
+    note: Unsatisfiability of Flow_0(G, s) on any finite loopless digraph.
+  - source: Section 2.2 Atserias-Dalmau width lower bound (Section 2.2)
+    lean: ProofHierarchies.Paper.atserias_dalmau_width
+    module: RegistryChallenge
+    status: proved
+    note: Self-contained proof that any CNF admitting a D-extendable family requires Resolution width >= D.
+  - source: Theorem 2.2(a) fixed-degree-6 linear Resolution width for Flow_0 (Section 2.2)
+    lean: ProofHierarchies.Paper.thm_2_2a_flow_width
+    module: RegistryChallenge
+    status: proved
+    note: Explicit Atserias-Dalmau family and Resolution width >= ceil(alpha n / 4) - 2 on 3-regular alpha-expanders.
+  - source: Theorem 2.2(b) all-field polynomial algebraic refutations of Flow_0 o IND_m (Section 2.2)
+    lean: ProofHierarchies.Paper.thm_2_2b_all_field_alg_upper
+    module: RegistryChallenge
+    status: proved
+    note: Explicit polynomial monomial-size, degree <= 6d+6 refutations in PCR/F, NSR/F, twin-free NS/F over every field F, and zero-square SoS over R.
+  - source: Theorem 2.2(c) O(n) unary CP* and SP* refutations of G-FPHP (Section 2.2)
+    lean: ProofHierarchies.Paper.thm_2_2c_gfphp_upper
+    module: RegistryChallenge
+    status: proved
+    note: Explicit unary CP* (O(n Delta_V^2) lines) and unary SP* (O(n 2^{Delta_V}) size, maxCoeff <= 1) refutations of G-FPHP^{n+1}_n.
+  - source: Lemma 3.1(a) field sumset growth (Section 3)
+    lean: ProofHierarchies.Paper.lem_3_1a_sumset_growth
+    module: RegistryChallenge
+    status: proved
+    note: For any field F, nonempty A with char(F)=0 or |A| < char(F), and d != 0, |A + {0, d}| >= |A| + 1.
+  - source: Lemma 3.1(b) Hall-disjoint private-chain anti-concentration (Section 3)
+    lean: ProofHierarchies.Paper.lem_3_1b_hall_chain
+    module: RegistryChallenge
+    status: proved
+    note: Hall-disjointness of m block-affine equations over an F-active-pair gadget yields a fiber extension avoiding all m hyperplanes.
+  - source: Section 3 active-pair gadget properties (Section 3)
+    lean: ProofHierarchies.Paper.thm_3_2_gadgets_active_pair
+    module: RegistryChallenge
+    status: proved
+    note: MAJ_3 and bandGadget D_0 are F-active-pair over every field F; modPGadget p is F-active-pair whenever char(F) != p.
+  - source: Theorem 3.2(a) universal DAG semantic width lifting for w-Res(lin_F) (Section 3)
+    lean: ProofHierarchies.Paper.thm_3_2a_universal_width_lifting
+    module: RegistryChallenge
+    status: proved
+    note: Every r-premise sound semantic w-Res(lin_F) refutation of F_base o G requires w >= char(F) (if char(F) > 0) or (r+1) w^2 + r w_0 > D (i.e., w > sqrt((D - r w_0)/(r+1)) whenever char(F) = 0 or w < char(F)).
+  - source: Theorem 3.2(b) Bullet 1 Phi_wphp separation (Section 3)
+    lean: ProofHierarchies.Paper.thm_3_2b_wphp_separation
+    module: RegistryChallenge
+    status: proved
+    note: O_{D_0}(n) unary CP* vs. Omega(sqrt(n)) (or char(F)-capped) semantic w-Res(lin_F) width over every field F.
+  - source: Theorem 3.2(b) Bullet 2 Phi_{flow,3} separation (Section 3)
+    lean: ProofHierarchies.Paper.thm_3_2b_flow3_separation
+    module: RegistryChallenge
+    status: proved
+    note: O(n) NS/F and zero-square SoS monomials, O(n) PCR/F lines and O(n log n) PCR/F monomials (degree <= 12), vs. Omega(sqrt(n)) (or char(F)-capped) semantic w-Res(lin_F) width over every field F.
+  - source: Theorem 3.2(b) Bullet 3 cross-characteristic Phi_p separation (Section 3)
+    lean: ProofHierarchies.Paper.thm_3_2b_tseitin_cross_char
+    module: RegistryChallenge
+    status: proved
+    note: O_p(n) syntactic (4p+5)-Res(lin_{F_p}) and NS/F_p, and O_p(n) PCR/F_p lines with O_p(n log n) PCR/F_p monomials (degree <= 4(p+1)), vs. Omega(sqrt(n)) (or char(F)-capped) semantic w-Res(lin_F) width for every field F with char(F) != p.
+  - source: Theorem 4.1(a) exact Boolean Lebesgue-measure barrier (Section 4)
+    lean: ProofHierarchies.Paper.thm_4_1a_boolean_lebesgue_barrier
+    module: RegistryChallenge
+    status: proved
+    note: Every 0-1 polytope P in [0,1]^N of affine dimension d >= 1 has a coordinate j with mu_d(P \ I_j) = 0.
+  - source: Theorem 4.1(b) Eisenstein polytope geometry, volume, integer-emptiness, and LP bit-length (Section 4)
+    lean: ProofHierarchies.Paper.thm_4_1b_eisenstein_geometry
+    module: RegistryChallenge
+    status: proved
+    note: P_int(d, K) subset (0, 2K+1)^d has positive volume K (2Q)^{-(d-1)}, is integer-empty, and has LP bit-length Theta(d^2 log d + d log K).
+  - source: Theorem 4.1(b) 1-round binary refutation of P_int(d, K) (Section 4)
+    lean: ProofHierarchies.Paper.thm_4_1b_binary_one_round
+    module: RegistryChallenge
+    status: proved
+    note: Explicit binary normal a_bin = (-q_1, Q, 0, ...) refutes P_int(d, K) in 1 round of CG, SC, GMI, MIR, and depth-1 SP.
+  - source: Theorem 4.1(b) Eisenstein irreducibility and Diophantine lower bound (Section 4)
+    lean: ProofHierarchies.Paper.thm_4_1b_eisenstein_norm_lower
+    module: RegistryChallenge
+    status: proved
+    note: X^d - 2 is irreducible over Q and every nonzero M-bounded integer normal satisfies |a^T v_tilde| > 1 / (2 (2dM)^{d-1}).
+  - source: Theorem 4.1(b) M-bounded lower bounds and 1-vs.-2^{Omega(L_LP / d)} cliff (Section 4)
+    lean: ProofHierarchies.Paper.thm_4_1b_M_bounded_lower
+    module: RegistryChallenge
+    status: proved
+    note: Lower bounds > K / (2 (2dM)^{d-1}) for RealSem(M,1) (real-semantic Res(SoS)) and SP, > K / (2 k (2dM)^{d-1}) for Cross_k (RealSem(M,k)), and > K / (4 (2dM)^{d-1}) for split-normal CG/SC/GMI/MIR, plus uniform 2^{c L_LP / d} cliff.
+  - source: Theorem 4.1(b) matching Dirichlet M-bounded upper bounds (Section 4)
+    lean: ProofHierarchies.Paper.thm_4_1b_dirichlet_matching_upper
+    module: RegistryChallenge
+    status: proved
+    note: Matching O_d(K / M^{d-1}) SP size, O(d log d + log K) SP depth, and <= 4 L_0 + 1 CG/SC/GMI/MIR rounds.

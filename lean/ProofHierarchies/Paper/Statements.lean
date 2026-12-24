@@ -1,33 +1,38 @@
 -- Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
-import ProofHierarchies.Defs.CNF
-import ProofHierarchies.Defs.CuttingPlanes
-import ProofHierarchies.Defs.AlgebraicFlow
-import ProofHierarchies.Defs.HallWidth
-import ProofHierarchies.Defs.Eisenstein
-import ProofHierarchies.Proofs.Sec2TseitinDP
-import ProofHierarchies.Proofs.Sec2TseitinResLower
-import ProofHierarchies.Proofs.Sec2TseitinSoSLower
-import ProofHierarchies.Proofs.Sec2TseitinPCRLower
-import ProofHierarchies.Proofs.Sec2Compilers
-import ProofHierarchies.Proofs.Sec2SimpCross
-import ProofHierarchies.Proofs.Sec2FlowWidth
-import ProofHierarchies.Proofs.Sec2SemCPAndFPHP
-import ProofHierarchies.Proofs.Sec2AlgFlow
-import ProofHierarchies.Proofs.Sec3HallWidth
-import ProofHierarchies.Proofs.Sec3Gadgets
-import ProofHierarchies.Proofs.Sec3Lifting
-import ProofHierarchies.Proofs.Sec3Wphp
-import ProofHierarchies.Proofs.Sec3FlowAlgebra
-import ProofHierarchies.Proofs.Sec3Cross
-import ProofHierarchies.Proofs.Sec4Barrier
-import ProofHierarchies.Proofs.Sec4Geometry
-import ProofHierarchies.Proofs.Sec4ExplicitBinary
-import ProofHierarchies.Proofs.Sec4Norm
-import ProofHierarchies.Proofs.Sec4Cliff
-import ProofHierarchies.Proofs.Sec4Upper
-import Mathlib.RingTheory.Polynomial.Eisenstein.Basic
-import Mathlib.Data.Nat.Prime.Defs
-import Mathlib.FieldTheory.Finite.Basic
+module
+
+public import ProofHierarchies.Defs.CNF
+public import ProofHierarchies.Defs.CuttingPlanes
+public import ProofHierarchies.Defs.AlgebraicFlow
+public import ProofHierarchies.Defs.HallWidth
+public import ProofHierarchies.Defs.Eisenstein
+public import ProofHierarchies.Proofs.Sec2TseitinDP
+public import ProofHierarchies.Proofs.Sec2TseitinResLower
+public import ProofHierarchies.Proofs.Sec2TseitinSoSLower
+public import ProofHierarchies.Proofs.Sec2TseitinPCRLower
+public import ProofHierarchies.Proofs.Sec2Compilers
+public import ProofHierarchies.Proofs.Sec2SimpCross
+public import ProofHierarchies.Proofs.Sec2FlowWidth
+public import ProofHierarchies.Proofs.Sec2SemCPAndFPHP
+public import ProofHierarchies.Proofs.Sec2AlgFlow
+public import ProofHierarchies.Proofs.Sec3HallWidth
+public import ProofHierarchies.Proofs.Sec3Gadgets
+public import ProofHierarchies.Proofs.Sec3Lifting
+public import ProofHierarchies.Proofs.Sec3Wphp
+public import ProofHierarchies.Proofs.Sec3FlowAlgebra
+public import ProofHierarchies.Proofs.Sec3Cross
+public import ProofHierarchies.Proofs.Sec4Barrier
+public import ProofHierarchies.Proofs.Sec4Geometry
+public import ProofHierarchies.Proofs.Sec4ExplicitBinary
+public import ProofHierarchies.Proofs.Sec4Norm
+public import ProofHierarchies.Proofs.Sec4Cliff
+public import ProofHierarchies.Proofs.Sec4Upper
+public import Mathlib.RingTheory.Polynomial.Eisenstein.Basic
+public import Mathlib.Data.Nat.Prime.Defs
+public import Mathlib.FieldTheory.Finite.Basic
+
+set_option backward.proofsInPublic true
+@[expose] public section
 
 /-!
 # Formal Statements of All Results in the Focused Paper
@@ -650,7 +655,7 @@ theorem thm_3_2b_wphp_separation
       (_hdegV : ∀ v : V, (H.holeEdges v).card = 2 * D₀)
       (_hexp : ∀ S : Finset U, S.card ≤ r₀ → 2 * S.card ≤ (H.neighbors S).card)
       (_hr₀ : 2 * D₀ ≤ r₀ / 6),
-      let G := bandGadget D₀ (by omega)
+      let G := bandGadget D₀ (Nat.le_trans (Nat.le_succ_of_le (Nat.le_succ_of_le (Nat.le_succ 1))) hD₀)
       let Φ := liftCNF (wphpCNF H) G
       Nonempty (ADFamily (wphpCNF H) (r₀ / 6)) ∧
       (∃ π : CPRefutation Φ,
@@ -667,7 +672,7 @@ theorem thm_3_2b_wphp_separation
           (∀ u : U, (H.pigeonEdges u).card = D₀) →
           (∀ v : V, (H.holeEdges v).card = 2 * D₀) →
           (∀ S : Finset U, S.card ≤ Nat.floor (c_exp * (n : ℝ)) → 2 * S.card ≤ (H.neighbors S).card) →
-          let G := bandGadget D₀ (by omega)
+          let G := bandGadget D₀ (Nat.le_trans (Nat.le_succ_of_le (Nat.le_succ_of_le (Nat.le_succ 1))) hD₀)
           let Φ := liftCNF (wphpCNF H) G
           ∀ (F : Type) [Field F] [DecidableEq F] (w : ℕ)
             (_π : SemResLinRefutation F Φ 2 w),
@@ -786,7 +791,7 @@ slab `openIntSlab (eisenBinNormal d K hd) (eisenBinOffset d K hd)` with explicit
 whose root normal is literally `a_bin`. -/
 theorem thm_4_1b_binary_one_round
     (d K : ℕ) (hd : 2 ≤ d) (hK : 1 ≤ K) :
-    let M_bin := max (eisenQ d K) (eisenQCoeff d K ⟨1, by omega⟩)
+    let M_bin := max (eisenQ d K) (eisenQCoeff d K ⟨1, Nat.lt_of_lt_of_le Nat.one_lt_two hd⟩)
     P_int d K hd ⊆ openIntSlab (eisenBinNormal d K hd) (eisenBinOffset d K hd) ∧
     intInfNorm (eisenBinNormal d K hd) ≤ M_bin ∧
     cgClosureIter M_bin 1 (P_int d K hd) = ∅ ∧

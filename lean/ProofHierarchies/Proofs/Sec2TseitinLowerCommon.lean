@@ -1,8 +1,13 @@
 -- Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
-import ProofHierarchies.Defs.AlgebraicFlow
-import Mathlib.Data.Sym.Sym2
-import Mathlib.Data.Finset.SymmDiff
-import Mathlib.Tactic
+module
+
+public import ProofHierarchies.Defs.AlgebraicFlow
+public import Mathlib.Data.Sym.Sym2
+public import Mathlib.Data.Finset.SymmDiff
+public import Mathlib.Tactic
+
+set_option backward.proofsInPublic true
+@[expose] public section
 
 /-!
 # Shared Graph & GF(2) Coboundary Infrastructure for Undirected Tseitin Lower Bounds

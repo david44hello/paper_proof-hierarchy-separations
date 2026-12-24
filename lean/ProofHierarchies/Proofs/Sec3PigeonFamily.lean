@@ -1,7 +1,12 @@
 -- Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
-import ProofHierarchies.Defs.CuttingPlanes
-import Mathlib.Combinatorics.Hall.Finite
-import Mathlib.Tactic
+module
+
+public import ProofHierarchies.Defs.CuttingPlanes
+public import Mathlib.Combinatorics.Hall.Finite
+public import Mathlib.Tactic
+
+set_option backward.proofsInPublic true
+@[expose] public section
 
 namespace ProofHierarchies.Proofs
 

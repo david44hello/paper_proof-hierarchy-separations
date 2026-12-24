@@ -1,8 +1,13 @@
 -- Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
-import ProofHierarchies.Defs.Eisenstein
-import Mathlib.MeasureTheory.Group.Prod
-import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
-import Mathlib.Tactic
+module
+
+public import ProofHierarchies.Defs.Eisenstein
+public import Mathlib.MeasureTheory.Group.Prod
+public import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
+public import Mathlib.Tactic
+
+set_option backward.proofsInPublic true
+@[expose] public section
 
 namespace ProofHierarchies.Proofs
 

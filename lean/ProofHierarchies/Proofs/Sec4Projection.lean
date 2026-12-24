@@ -1,7 +1,12 @@
 -- Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
-import ProofHierarchies.Proofs.Sec4ExplicitBinary
-import ProofHierarchies.Proofs.Sec4Dirichlet
-import ProofHierarchies.Proofs.Sec4Slices
+module
+
+public import ProofHierarchies.Proofs.Sec4ExplicitBinary
+public import ProofHierarchies.Proofs.Sec4Dirichlet
+public import ProofHierarchies.Proofs.Sec4Slices
+
+set_option backward.proofsInPublic true
+@[expose] public section
 
 namespace ProofHierarchies.Proofs
 

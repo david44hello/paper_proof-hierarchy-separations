@@ -1,7 +1,12 @@
 -- Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
-import ProofHierarchies.Proofs.Sec3HallWidth
-import ProofHierarchies.Proofs.Sec3Capture
-import ProofHierarchies.Proofs.Sec3Extension
+module
+
+public import ProofHierarchies.Proofs.Sec3HallWidth
+public import ProofHierarchies.Proofs.Sec3Capture
+public import ProofHierarchies.Proofs.Sec3Extension
+
+set_option backward.proofsInPublic true
+@[expose] public section
 
 namespace ProofHierarchies.Proofs
 

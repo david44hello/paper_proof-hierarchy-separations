@@ -1,6 +1,11 @@
 -- Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
-import ProofHierarchies.Defs.AlgebraicFlow
-import Mathlib.Tactic
+module
+
+public import ProofHierarchies.Defs.AlgebraicFlow
+public import Mathlib.Tactic
+
+set_option backward.proofsInPublic true
+@[expose] public section
 
 namespace ProofHierarchies.Proofs.Interpolation
 

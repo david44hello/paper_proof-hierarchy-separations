@@ -1,8 +1,13 @@
 -- Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
-import ProofHierarchies.Proofs.Sec2TseitinLocal
-import ProofHierarchies.Defs.AlgebraicFlow
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Mathlib.FieldTheory.Finite.Basic
+module
+
+public import ProofHierarchies.Proofs.Sec2TseitinLocal
+public import ProofHierarchies.Defs.AlgebraicFlow
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import Mathlib.FieldTheory.Finite.Basic
+
+set_option backward.proofsInPublic true
+@[expose] public section
 
 /-!
 # Section 2.1(a) — Dynamic Programming Refutations for Directed `Tseitin_p` and Undirected `Tseitin_2` (`C01`, `C02`, `C04`)

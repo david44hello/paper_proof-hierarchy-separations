@@ -11,7 +11,7 @@ Timestamp Status at a Glance
 - Proof Package Generated: 2026-12-24 01:05:30 UTC
 - Manifest (SHA256SUMS.txt) SHA-256: 6313a55151e0f307270d27411eb0d9ccb4099e1d9d68a92dddbc6da447e913c8
 - RFC 3161 Trusted Timestamp (Instant UTC): VERIFIED — 2026-12-24 01:05:23 UTC (signed by DigiCert, serial 0x31E3E55D85ED28EEEE003E4901C34C90; verified locally with OpenSSL against system CA root bundle)
-- OpenTimestamps (Bitcoin Blockchain): Pending Bitcoin confirmation — submitted 2026-12-24 01:05 UTC (4 public Bitcoin calendar(s) committed; Bitcoin block inclusion typically completes in 1–2 hours; not yet Bitcoin-confirmed)
+- OpenTimestamps (Bitcoin Blockchain): Confirmed in Bitcoin block #981373 at 2026-12-24 01:36:02 UTC (block hash 00000000000000000000186bf5c95f45c143f2f4f7a69bdf034d0b14e4c04abe; cryptographically verified merkle root)
 
 Certified Files & Exact SHA-256 Fingerprints
 --------------------------------------------
@@ -23,8 +23,8 @@ Cryptographic Proof Files in This Folder
 ----------------------------------------
 - RFC 3161 (.tsr): SHA256SUMS.txt.tsr certifies SHA256SUMS.txt (SHA-256 6313a55151e0f307270d27411eb0d9ccb4099e1d9d68a92dddbc6da447e913c8) at 2026-12-24 01:05:23 UTC via DigiCert (http://timestamp.digicert.com), status: VERIFIED.
 - RFC 3161 (.tsr): Goel_proof_hierarchy_separations_width_lifting_integer_coefficient_cliffs_expanded_v3_frozen.pdf.tsr certifies Goel_proof_hierarchy_separations_width_lifting_integer_coefficient_cliffs_expanded_v3_frozen.pdf (SHA-256 baca208e4bd31feca9231488fca6ec6c60083d7e86524dc9b4dbef55ea4e1c12) at 2026-12-24 01:05:23 UTC via DigiCert (http://timestamp.digicert.com), status: VERIFIED.
-- OpenTimestamps (.ots): SHA256SUMS.txt.ots certifies SHA256SUMS.txt (SHA-256 6313a55151e0f307270d27411eb0d9ccb4099e1d9d68a92dddbc6da447e913c8) — Pending Bitcoin confirmation — submitted 2026-12-24 01:05 UTC (calendars: https://alice.btc.calendar.opentimestamps.org, https://bob.btc.calendar.opentimestamps.org, https://btc.calendar.catallaxy.com, https://finney.calendar.eternitywall.com).
-- OpenTimestamps (.ots): Goel_proof_hierarchy_separations_width_lifting_integer_coefficient_cliffs_expanded_v3_frozen.pdf.ots certifies Goel_proof_hierarchy_separations_width_lifting_integer_coefficient_cliffs_expanded_v3_frozen.pdf (SHA-256 baca208e4bd31feca9231488fca6ec6c60083d7e86524dc9b4dbef55ea4e1c12) — Pending Bitcoin confirmation — submitted 2026-12-24 01:05 UTC (calendars: https://alice.btc.calendar.opentimestamps.org, https://bob.btc.calendar.opentimestamps.org, https://btc.calendar.catallaxy.com, https://finney.calendar.eternitywall.com).
+- OpenTimestamps (.ots): SHA256SUMS.txt.ots certifies SHA256SUMS.txt (SHA-256 6313a55151e0f307270d27411eb0d9ccb4099e1d9d68a92dddbc6da447e913c8) — Confirmed in Bitcoin block #981373 at 2026-12-24 01:36:02 UTC (block 00000000000000000000186bf5c95f45c143f2f4f7a69bdf034d0b14e4c04abe).
+- OpenTimestamps (.ots): Goel_proof_hierarchy_separations_width_lifting_integer_coefficient_cliffs_expanded_v3_frozen.pdf.ots certifies Goel_proof_hierarchy_separations_width_lifting_integer_coefficient_cliffs_expanded_v3_frozen.pdf (SHA-256 baca208e4bd31feca9231488fca6ec6c60083d7e86524dc9b4dbef55ea4e1c12) — Confirmed in Bitcoin block #981373 at 2026-12-24 01:36:02 UTC (block 00000000000000000000186bf5c95f45c143f2f4f7a69bdf034d0b14e4c04abe).
 
 Public Links & Third-Party Web Archives
 ---------------------------------------

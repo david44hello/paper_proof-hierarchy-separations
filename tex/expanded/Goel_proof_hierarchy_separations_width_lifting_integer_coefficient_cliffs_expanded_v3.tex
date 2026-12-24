@@ -40,7 +40,7 @@
   colorlinks=true,
   linkcolor=black,
   citecolor=black,
-  urlcolor=linkblue,
+  urlcolor=blue,
   pdftitle={Expanded Version of "Proof-Hierarchy Separations, Width Lifting, and Integer Coefficient Cliffs"},
   pdfauthor={Dave Goel}
 }
@@ -72,15 +72,23 @@
 
 \title{\Large\bfseries Expanded Version of ``Proof-Hierarchy Separations, Width Lifting, and Integer Coefficient Cliffs''}
 \author{Dave Goel}
-\date{\small First version: December 2, 2026. This version (2.07): December 5, 2026.}
-
+\date{}
+\usepackage{xurl}
+\urlstyle{same}
+\dimen\footins=9.2in
 \begin{document}
 \maketitle
-
+\thispagestyle{empty}
+\vspace{-30pt}
+\begin{center}
+\footnotesize \href{https://doi.org/10.5281/zenodo.24738488}{December 2, 2026}\footnotemark[1] \textperiodcentered{} \href{https://mathpreprints.org/QHGFB.WGTCC}{mathpreprints.org/QHGFB.WGTCC}
+\end{center}
+\vspace{-10pt}
 \begin{center}
 \textbf{NOTE:} This is an expanded version of the more focused article~\cite{Goel2026P4bFocused}: \url{https://hexagonmath.org/2612.00197}
 \end{center}
 \medskip
+\vspace{-14pt}
 
 \begin{abstract}
 This expanded edition reproduces verbatim all four core theorems of the companion focused article~\cite{Goel2026P4bFocused} (Sections~\ref{sec:geom-alg}--\ref{sec:eisenstein}) and develops two additional self-contained sections of proof-complexity barriers spanning tree-like real linear resolution, disjunctive cutting planes, binary-fiber strips, all-modulus Hermitian Sum-of-Squares ($\mathrm{HSOS}$), bounded-degree domination barriers, and unbounded-weight proof space--download trade-offs (Sections~\ref{sec:exp-proof}--\ref{sec:exp-hsos-space}).
@@ -89,8 +97,18 @@ Sections~\ref{sec:geom-alg}--\ref{sec:eisenstein} establish width-$3$ (and width
 
 Section~\ref{sec:exp-proof} proves unconditional sub-exponential tree-like size lower bounds on constant-width Boolean CNFs ($F \circ \mathrm{MAJ}_3$, using $3$-bit majority $\mathrm{MAJ}_3$) and exponential bounds on $F \circ G_A^{\mathrm{bal}}$ for arbitrary-real semantic $w\text{-}\mathrm{Res}(\mathrm{lin}_{\R})$ with zero line-pool cap; establishes an exact universal equivalence between Boolean-gadget hyperplane avoidance and essential hyperplane covers $f_{\mathrm{ess}}(n)$ across all arities alongside linear $\Omega(D/r)$ width for variable-nondegenerate real semantic $w\text{-}\mathrm{Res}(\mathrm{lin}_{\R})$; proves disjunctive tree-like $w\text{-}\mathrm{Res}(\mathrm{CP})$ trade-offs, exact $(n+1)$-leaf sharpness, Kraft--Rectangle bounds, and $k$-sparse cross-cut Stabbing Planes ($\mathrm{Cross}_r$-$\mathrm{SP}$) lower bounds; and presents a self-contained unit-denominator telescoping dual for classical bisubmodular greedy optimality together with Fibonacci strip and binary-fiber barriers.
 
-Section~\ref{sec:exp-hsos-space} proves an all-modulus $p \ge 2$ (prime and composite) linear-degree Complex $\mathrm{HSOS}$ and real $\mathrm{SoS}$ lower bound on expander $\mathrm{Tseitin}_p$, linear Putinar and Full Schm\"udgen $\mathrm{HSOS}/\mathrm{SoS}$ lower bounds on explicit bounded-degree instances of Minimum $r$-Rainbow and Independent Italian Dominating Set, and unbounded-weight ($W = \infty$) full-erasure proof space--download and arbitrary-size DAG depth trade-offs via dyadic $\gamma_2^{\C}$ staircase factorizations, Warren--Ben-Or connected-component routing for polynomial Stabbing Planes ($\mathrm{Poly}\text{-}\mathrm{SP}_s$), and sparse polynomial threshold function (PTF) Lindsey partitions. The core results on proof-hierarchy separations, width lifting, and integer coefficient cliffs are verified in Lean.\footnote{The formal statements of Theorems~2.1 and~2.2, Lemma~3.1, and Theorems~3.2 and~4.1 are proved in Lean~4 for inputs satisfying the stated hypotheses, from Lean's three standard axioms and, for the bidirectional separation corollary of Theorem~2.2(c), the published lifting, simulation, and boundary-expander lower-bound theorems~\cite{AR01,FGI+21,GGKS18,IPS99,MN15}, checked with lake comparator using nanoda 0.4.32, and registered on Palomar at \url{https://palomar-registry.org/entry?id=PALOMAR-2026-12-03-000103&version=1} with Lean source at \url{https://github.com/david44hello/paper_proof-hierarchy-separations/tree/v2.01/lean}}
+Section~\ref{sec:exp-hsos-space} proves an all-modulus $p \ge 2$ (prime and composite) linear-degree Complex $\mathrm{HSOS}$ and real $\mathrm{SoS}$ lower bound on expander $\mathrm{Tseitin}_p$, linear Putinar and Full Schm\"udgen $\mathrm{HSOS}/\mathrm{SoS}$ lower bounds on explicit bounded-degree instances of Minimum $r$-Rainbow and Independent Italian Dominating Set, and unbounded-weight ($W = \infty$) full-erasure proof space--download and arbitrary-size DAG depth trade-offs via dyadic $\gamma_2^{\C}$ staircase factorizations, Warren--Ben-Or connected-component routing for polynomial Stabbing Planes ($\mathrm{Poly}\text{-}\mathrm{SP}_s$), and sparse polynomial threshold function (PTF) Lindsey partitions.\footnotemark[2]
 \end{abstract}
+{\renewcommand{\footnotesize}{\fontsize{5.8}{6.7}\selectfont}
+\footnotetext[1]{\raggedright Public chronology (UTC; \href{https://github.com/david44hello/paper_proof-hierarchy-separations/tree/main/timestamps}{timestamp proofs} on GitHub):
+\begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt]\raggedright
+\item \textbf{2026-12-02, 07:17 UTC} --- v1.03: \href{https://doi.org/10.5281/zenodo.24738488}{doi:10.5281/zenodo.24738488} (latest \href{https://doi.org/10.5281/zenodo.24738487}{24738487}) $\cdot$ \href{https://hexagonmath.org/2612.00196}{Hexagon 2612.00196}
+\item \textbf{2026-12-06, 00:37 UTC} --- v2.07: \href{https://doi.org/10.5281/zenodo.24880680}{doi:10.5281/zenodo.24880680}
+\item \textbf{2026-12-24, 01:05 UTC} --- v3: \href{https://doi.org/10.5281/zenodo.25585143}{doi:10.5281/zenodo.25585143} $\cdot$ \href{https://github.com/david44hello/paper_proof-hierarchy-separations/tree/expanded-v3}{GitHub v3}
+\end{itemize}}
+\footnotetext[2]{\raggedright Lean~4 source: \url{https://github.com/david44hello/paper_proof-hierarchy-separations/tree/v2.01/lean} (checked with \texttt{lake comparator} using \texttt{nanoda}~0.4.32; Palomar entry \texttt{PALOMAR-2026-12-03-000103} v1 at \url{https://palomar-registry.org/entry?id=PALOMAR-2026-12-03-000103&version=1} registers 21 selected statements, covering unconditional proofs of~Theorems~2.1(a), 2.2(a)--(b), the upper bounds of~Theorem~2.2(c), Lemma~3.1, Theorem~3.2, and~Theorem~4.1, on tag \url{https://github.com/david44hello/paper_proof-hierarchy-separations/tree/v2.01/lean} ). 29 of 30 checked statements are proved unconditionally (all of~Theorem~2.1 with the integer linear-equation compiler polynomial for fixed source width, Theorem~2.2(a)--(b), the upper and subsumption bounds of~Theorem~2.2(c), Lemma~3.1, Theorem~3.2, and~Theorem~4.1), and 1 (the bidirectional separation corollary of~Theorem~2.2(c)) is proved from cited lifting, simulation, and boundary-expander lower bounds, passed as theorem inputs (not formalized in Lean, and not custom Lean axioms). The lower bound for PC/F in~Theorem~2.2(c), expander-family existence, all additional expanded-edition sections (Sections~5--6 on tree-like real linear resolution, disjunctive cutting planes, binary-fiber strips, all-modulus Hermitian Sum-of-Squares, domination barriers, and unbounded-weight proof space--download trade-offs), and open conjectures/problems in~Section~7 are not formalized as stated.}
+}
+\setcounter{footnote}{2}
 
 \input{figures/fig1_before_after_summary}
 \input{figures/fig4_exp_extensions_summary}
